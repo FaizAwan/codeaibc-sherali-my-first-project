@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in to Campora | School Management</title>
+  <meta name="description" content="Log in to Campora, the school management system. Try the demo with sample student, teacher and admin accounts.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://example.com/login.html">
+  <meta property="og:title" content="Log in to Campora">
+  <meta property="og:description" content="Access student records, attendance, grades and fees.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="js/theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#login-form">Skip to form</a>
+  <main class="auth-page">
+    <div class="card auth-card">
+      <p style="margin-bottom:var(--space-4)"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span class="brand-name">Campora</span></a></p>
+      <h1 style="font-size:var(--fs-xl)">Log in</h1>
+      <p class="muted" style="margin-bottom:var(--space-5)">Use the demo account below, or your school credentials.</p>
+
+      <form id="login-form" novalidate>
+        <fieldset style="border:0;padding:0;margin:0 0 var(--space-4)">
+          <legend style="font-weight:600;font-size:var(--fs-sm);margin-bottom:var(--space-2)">Role</legend>
+          <div class="role-options">
+            <label class="radio-tile"><input type="radio" name="role" value="Administrator" checked>Admin</label>
+            <label class="radio-tile"><input type="radio" name="role" value="Teacher">Teacher</label>
+            <label class="radio-tile"><input type="radio" name="role" value="Student">Student</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" class="input" type="email" autocomplete="username" required>
+          <div id="email-error" class="error-text" aria-live="polite"></div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="pw-wrap">
+            <input id="password" name="password" class="input" type="password" autocomplete="current-password" required>
+            <button type="button" class="pw-toggle" id="pw-toggle" aria-controls="password" aria-pressed="false">Show</button>
+          </div>
+          <div id="password-error" class="error-text" aria-live="polite"></div>
+        </div>
+
+        <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+        <button class="btn btn-primary" type="submit" id="submit-btn" style="width:100%">Log in</button>
+      </form>
+
+      <div style="margin-top:var(--space-5);padding-top:var(--space-4);border-top:1px solid var(--border)">
+        <p class="muted" style="margin-bottom:var(--space-2)"><strong>Demo accounts</strong> (sample data only)</p>
+        <button class="btn btn-outline" type="button" id="demo-btn" style="width:100%">Use demo login (Administrator)</button>
+        <p class="muted" style="font-size:var(--fs-sm);margin-top:var(--space-3)">Admin: admin@campora.demo / admin123<br>Teacher: teacher@campora.demo / teacher123<br>Student: student@campora.demo / student123</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
