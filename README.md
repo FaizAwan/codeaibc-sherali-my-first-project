@@ -1,4 +1,4 @@
-# My first project
+# Campora School
 
 Built by **Sher Ali** with CodeAIBC Studio.
 
