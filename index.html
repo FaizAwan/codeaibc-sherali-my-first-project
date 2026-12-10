@@ -1,236 +1,76 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Campora | School Management System</title>
-  <meta name="description" content="Campora is a school management system for student records, attendance tracking, grades, fees and timetables in one simple place.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://codeaibc.commandercity.org/sherali/my-first-project/index.html">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Campora | School Management System">
-  <meta property="og:description" content="Student information, attendance tracking, grades, fees and timetables for modern schools.">
-  <meta property="og:url" content="https://codeaibc.commandercity.org/sherali/my-first-project/index.html">
-  <meta property="og:image" content="assets/og-image.svg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Campora | School Management System">
-  <meta name="twitter:description" content="Run your school's daily operations from one clear dashboard.">
-  <meta name="twitter:image" content="assets/og-image.svg">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Campora",
-    "applicationCategory": "EducationalApplication",
-    "operatingSystem": "Web",
-    "description": "School management system for student records, attendance tracking, grades, fees and timetables.",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-  }
-  </script>
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/landing.css">
-  <script src="js/theme.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Golden Crust Bakery | Management System</title>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <div class="container nav-row">
-      <a class="brand" href="index.html" aria-label="Campora home">
-        <span class="brand-mark" aria-hidden="true">C</span>
-        <span class="brand-name">Campora</span>
-      </a>
-      <nav aria-label="Primary">
-        <ul class="nav-links">
-          <li><a href="#how-it-works">How it works</a></li>
-          <li><a href="#features">Features</a></li>
-          <li><a href="#faq">FAQ</a></li>
-        </ul>
-      </nav>
-      <div class="nav-actions">
-        <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark theme" aria-pressed="false">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        </button>
-        <a class="btn btn-ghost" href="login.html">Log in</a>
-        <a class="btn btn-primary" href="login.html?demo=1">Try the demo</a>
-      </div>
-    </div>
-  </header>
-
-  <main id="main">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">School management system</p>
-          <h1>Run your entire school from one calm, clear home base</h1>
-          <p class="lead">Campora replaces scattered spreadsheets with a single student information system. Track attendance, record grades, manage fees and publish timetables without the daily admin overload.</p>
-          <div class="cta-row">
-            <a class="btn btn-primary btn-lg" href="login.html?demo=1">Open the live demo</a>
-            <a class="btn btn-outline btn-lg" href="#how-it-works">See how it works</a>
-          </div>
-          <p class="fine-print">Demo mode uses sample data stored in your browser. No sign-up needed.</p>
-        </div>
-
-        <aside class="card quick-panel" aria-labelledby="quick-title">
-          <h2 id="quick-title" class="quick-title">Jump straight in</h2>
-          <p class="muted">Choose how you want to explore Campora.</p>
-          <ul class="quick-list">
-            <li>
-              <a class="quick-link" href="login.html?demo=1">
-                <span class="quick-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
-                </span>
-                <span>
-                  <strong>Administrator demo</strong>
-                  <small>Full access to every module</small>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a class="quick-link" href="login.html?demo=1">
-                <span class="quick-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg>
-                </span>
-                <span>
-                  <strong>Teacher view</strong>
-                  <small>Attendance, grades and announcements</small>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a class="quick-link" href="login.html">
-                <span class="quick-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
-                </span>
-                <span>
-                  <strong>Log in</strong>
-                  <small>Use your school credentials</small>
-                </span>
-              </a>
-            </li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section" id="how-it-works" aria-labelledby="how-title">
-      <div class="container">
-        <h2 id="how-title" class="section-title">Up and running in three steps</h2>
-        <p class="section-sub">No installation and no complicated setup. Start with the demo, then bring in your own records.</p>
-        <ol class="steps">
-          <li class="card step">
-            <span class="step-num" aria-hidden="true">1</span>
-            <h3>Open the demo</h3>
-            <p>Launch the live dashboard with realistic sample students, teachers and classes.</p>
-          </li>
-          <li class="card step">
-            <span class="step-num" aria-hidden="true">2</span>
-            <h3>Work the daily tasks</h3>
-            <p>Mark attendance, enter grades and record payments in a few clicks each.</p>
-          </li>
-          <li class="card step">
-            <span class="step-num" aria-hidden="true">3</span>
-            <h3>See it all at a glance</h3>
-            <p>Your dashboard updates instantly with attendance trends, fee balances and upcoming exams.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="features" aria-labelledby="features-title">
-      <div class="container">
-        <h2 id="features-title" class="section-title">Everything the front office needs</h2>
-        <p class="section-sub">Modules are designed to work together, so a change in one place is reflected everywhere.</p>
-        <div class="grid-3">
-          <article class="card feature">
-            <span class="feature-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
-            </span>
-            <h3>Student records</h3>
-            <p>Searchable profiles with guardian details, class assignments and status.</p>
-          </article>
-          <article class="card feature">
-            <span class="feature-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            </span>
-            <h3>Attendance tracking</h3>
-            <p>Mark a full class in seconds and review monthly summaries by student.</p>
-          </article>
-          <article class="card feature">
-            <span class="feature-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg>
-            </span>
-            <h3>Grades and exams</h3>
-            <p>Enter marks per subject, with percentages and letter grades calculated automatically.</p>
-          </article>
-          <article class="card feature">
-            <span class="feature-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-            </span>
-            <h3>Fees and receipts</h3>
-            <p>Track fee structures, payments and balances, and print receipts when needed.</p>
-          </article>
-          <article class="card feature">
-            <span class="feature-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-            </span>
-            <h3>Timetables</h3>
-            <p>Weekly grids by class or teacher, with warnings when a slot is double-booked.</p>
-          </article>
-          <article class="card feature">
-            <span class="feature-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
-            </span>
-            <h3>Announcements</h3>
-            <p>Publish pinned notices to students, parents, teachers or staff.</p>
-          </article>
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo"><i class="fa-solid fa-bread-slice"></i></div>
+        <div>
+          <div class="brand-name">Golden Crust</div>
+          <div class="brand-sub">Bakery Management</div>
         </div>
       </div>
-    </section>
-
-    <section class="section" id="faq" aria-labelledby="faq-title">
-      <div class="container narrow">
-        <h2 id="faq-title" class="section-title">Frequently asked questions</h2>
-        <details class="faq">
-          <summary>Do I need to install anything?</summary>
-          <p>No. Campora runs in your web browser. Demo data is stored locally on the device you use.</p>
-        </details>
-        <details class="faq">
-          <summary>Is my data safe?</summary>
-          <p>Input is validated and sanitised before it is displayed. This demo stores data only in your browser's local storage.</p>
-        </details>
-        <details class="faq">
-          <summary>Can I reset the demo?</summary>
-          <p>Yes. Open Settings and choose "Reset demo data" to restore the sample records.</p>
-        </details>
-      </div>
-    </section>
-
-    <section class="cta-band" aria-labelledby="cta-title">
-      <div class="container cta-inner">
-        <h2 id="cta-title">See Campora with real-looking school data</h2>
-        <a class="btn btn-primary btn-lg" href="login.html?demo=1">Launch the demo</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">C</span><span class="brand-name">Campora</span></a>
-        <p class="fine-print">School management made simple.</p>
-      </div>
-      <nav aria-label="Footer">
-        <ul class="footer-links">
-          <li><a href="#features">Features</a></li>
-          <li><a href="login.html">Log in</a></li>
-          <li><a href="login.html?demo=1">Demo</a></li>
-          <li><a href="404.html">Help centre</a></li>
-        </ul>
+      <nav class="nav" id="nav">
+        <a href="#dashboard" data-route="dashboard"><i class="fa-solid fa-chart-line"></i><span>Dashboard</span></a>
+        <a href="#pos" data-route="pos"><i class="fa-solid fa-cash-register"></i><span>POS &amp; Sales</span></a>
+        <a href="#products" data-route="products"><i class="fa-solid fa-cake-candles"></i><span>Products</span></a>
+        <a href="#inventory" data-route="inventory"><i class="fa-solid fa-boxes-stacked"></i><span>Inventory</span></a>
+        <a href="#production" data-route="production"><i class="fa-solid fa-industry"></i><span>Production</span></a>
+        <a href="#orders" data-route="orders"><i class="fa-solid fa-receipt"></i><span>Orders</span></a>
+        <a href="#customers" data-route="customers"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+        <a href="#suppliers" data-route="suppliers"><i class="fa-solid fa-truck-field"></i><span>Suppliers</span></a>
+        <a href="#reports" data-route="reports"><i class="fa-solid fa-file-invoice-dollar"></i><span>Reports</span></a>
       </nav>
-      <p class="fine-print">&copy; 2025 Campora. All rights reserved.</p>
+      <div class="sidebar-footer">
+        <button class="btn btn-ghost btn-block" id="resetDataBtn"><i class="fa-solid fa-rotate-left"></i> Reset demo data</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn" id="menuBtn" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+        <div class="page-title" id="pageTitle">Dashboard</div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+          <div class="avatar" title="Owner">GC</div>
+        </div>
+      </header>
+      <main class="content" id="content"></main>
     </div>
-  </footer>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="modalTitle"></h3>
+        <button class="icon-btn" id="modalClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/pages/dashboard.js"></script>
+  <script src="js/pages/products.js"></script>
+  <script src="js/pages/pos.js"></script>
+  <script src="js/pages/inventory.js"></script>
+  <script src="js/pages/production.js"></script>
+  <script src="js/pages/orders.js"></script>
+  <script src="js/pages/customers.js"></script>
+  <script src="js/pages/suppliers.js"></script>
+  <script src="js/pages/reports.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

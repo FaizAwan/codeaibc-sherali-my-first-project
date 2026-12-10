@@ -1,230 +1,105 @@
-// Campora data-access layer. All persistence goes through this module.
-// Data lives in localStorage under a single versioned key.
-(function (global) {
-  'use strict';
+/* ===== Data store (localStorage) =====
+   All app data lives in one object persisted to localStorage.
+   Access it via Store.get(), Store.set(), Store.add(), etc. */
 
-  var KEY = 'campora.data.v1';
-  var SESSION_KEY = 'campora.session';
+// Create the shared page registry early. Every js/pages/*.js file adds
+// its render function here (e.g. Pages.products = ...), and those files
+// load BEFORE app.js, so the registry must exist before they run.
+window.Pages = window.Pages || {};
 
-  var firstNames = ['Amara','Ben','Chloe','Daniel','Elena','Farid','Grace','Hugo','Isla','Jamal','Keira','Liam','Maya','Noah','Olivia','Pedro','Quinn','Rosa','Sam','Tara','Umar','Vera','Wes','Xena','Yusuf','Zara','Aiden','Bella','Caleb','Diana','Ethan','Fatima','George','Hana','Ivan','Jade','Kofi','Lena','Mateo','Nina'];
-  var lastNames = ['Adams','Brooks','Chen','Diaz','Evans','Foster','Garcia','Hughes','Ibrahim','Jones','Khan','Lopez','Morgan','Nguyen','Okafor','Patel','Reyes','Silva','Turner','Usman'];
-  var subjectList = [
-    { id: 's-math', name: 'Mathematics', code: 'MATH' },
-    { id: 's-eng', name: 'English', code: 'ENG' },
-    { id: 's-sci', name: 'Science', code: 'SCI' },
-    { id: 's-hist', name: 'History', code: 'HIST' },
-    { id: 's-art', name: 'Art', code: 'ART' },
-    { id: 's-cs', name: 'Computer Science', code: 'CS' }
-  ];
-
-  function uid(prefix) {
-    return prefix + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-  }
-  function pad(n) { return n < 10 ? '0' + n : '' + n; }
-  function isoDate(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-  function addDays(d, n) { var c = new Date(d); c.setDate(c.getDate() + n); return c; }
+const Store = (() => {
+  const KEY = "gcbms_v1";
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
   function seed() {
-    var today = new Date();
-    var teachers = [
-      { id: 't1', name: 'Ms. Helen Carter', email: 'h.carter@campora.demo', phone: '555-0101', role: 'Teacher', subjects: ['s-math'], classes: ['c1','c2'] },
-      { id: 't2', name: 'Mr. David Osei', email: 'd.osei@campora.demo', phone: '555-0102', role: 'Teacher', subjects: ['s-eng'], classes: ['c1','c3'] },
-      { id: 't3', name: 'Dr. Ana Lima', email: 'a.lima@campora.demo', phone: '555-0103', role: 'Teacher', subjects: ['s-sci'], classes: ['c2','c4'] },
-      { id: 't4', name: 'Mr. Tom Reid', email: 't.reid@campora.demo', phone: '555-0104', role: 'Teacher', subjects: ['s-hist'], classes: ['c3'] },
-      { id: 't5', name: 'Ms. Priya Nair', email: 'p.nair@campora.demo', phone: '555-0105', role: 'Teacher', subjects: ['s-art'], classes: ['c4'] },
-      { id: 't6', name: 'Mr. Luis Fernandez', email: 'l.fernandez@campora.demo', phone: '555-0106', role: 'Teacher', subjects: ['s-cs'], classes: ['c5'] },
-      { id: 't7', name: 'Ms. Grace Kim', email: 'g.kim@campora.demo', phone: '555-0107', role: 'Staff', subjects: [], classes: [] },
-      { id: 't8', name: 'Mr. Samuel Ade', email: 's.ade@campora.demo', phone: '555-0108', role: 'Teacher', subjects: ['s-math','s-cs'], classes: ['c5','c6'] }
+    const now = new Date();
+    const day = (n) => new Date(now.getTime() - n * 86400000).toISOString();
+    const products = [
+      { id: "p1", name: "Chocolate Truffle Cake", sku: "CAKE-001", barcode: "8900001000011", category: "Cakes", costPrice: 600, sellPrice: 1100, stock: 12, minStock: 4, mfgDate: day(1).slice(0,10), expiryDate: day(-4).slice(0,10), description: "Rich dark chocolate layers with truffle cream.", variations: "1 kg, 500 g", image: "", },
+      { id: "p2", name: "Sourdough Loaf", sku: "BRD-002", barcode: "8900001000028", category: "Bread", costPrice: 80, sellPrice: 180, stock: 25, minStock: 10, mfgDate: day(0).slice(0,10), expiryDate: day(-2).slice(0,10), description: "Naturally leavened country loaf.", variations: "Regular", image: "" },
+      { id: "p3", name: "Butter Croissant", sku: "PST-003", barcode: "8900001000035", category: "Pastries", costPrice: 35, sellPrice: 90, stock: 40, minStock: 15, mfgDate: day(0).slice(0,10), expiryDate: day(-1).slice(0,10), description: "Flaky, buttery laminated dough.", variations: "Plain, Almond", image: "" },
+      { id: "p4", name: "Glazed Donut", sku: "DNT-004", barcode: "8900001000042", category: "Donuts", costPrice: 18, sellPrice: 55, stock: 6, minStock: 12, mfgDate: day(0).slice(0,10), expiryDate: day(-1).slice(0,10), description: "Soft donut with sugar glaze.", variations: "Vanilla, Strawberry", image: "" },
+      { id: "p5", name: "Choco Chip Cookies (6pc)", sku: "CKE-005", barcode: "8900001000059", category: "Cookies", costPrice: 60, sellPrice: 150, stock: 30, minStock: 8, mfgDate: day(2).slice(0,10), expiryDate: day(-20).slice(0,10), description: "Crisp edges, chewy centre.", variations: "6 pc, 12 pc", image: "" },
+      { id: "p6", name: "Vanilla Cupcake", sku: "CUP-006", barcode: "8900001000066", category: "Cupcakes", costPrice: 25, sellPrice: 70, stock: 18, minStock: 10, mfgDate: day(0).slice(0,10), expiryDate: day(-1).slice(0,10), description: "Vanilla sponge with buttercream.", variations: "Single", image: "" },
+      { id: "p7", name: "Masala Chai", sku: "BEV-007", barcode: "8900001000073", category: "Beverages", costPrice: 15, sellPrice: 40, stock: 50, minStock: 10, mfgDate: day(0).slice(0,10), expiryDate: day(-0).slice(0,10), description: "Spiced milk tea.", variations: "Small, Large", image: "" },
+      { id: "p8", name: "Cheese Puff Snack", sku: "SNK-008", barcode: "8900001000080", category: "Snacks", costPrice: 20, sellPrice: 45, stock: 3, minStock: 10, mfgDate: day(3).slice(0,10), expiryDate: day(-10).slice(0,10), description: "Crispy baked cheese puffs.", variations: "Regular", image: "" }
     ];
-    var classes = [
-      { id: 'c1', name: 'Grade 7A', level: 'Grade 7', room: 'Room 101', teacherId: 't1', subjectIds: ['s-math','s-eng'] },
-      { id: 'c2', name: 'Grade 7B', level: 'Grade 7', room: 'Room 102', teacherId: 't3', subjectIds: ['s-math','s-sci'] },
-      { id: 'c3', name: 'Grade 8A', level: 'Grade 8', room: 'Room 201', teacherId: 't2', subjectIds: ['s-eng','s-hist'] },
-      { id: 'c4', name: 'Grade 8B', level: 'Grade 8', room: 'Room 202', teacherId: 't5', subjectIds: ['s-art','s-sci'] },
-      { id: 'c5', name: 'Grade 9A', level: 'Grade 9', room: 'Lab 1', teacherId: 't6', subjectIds: ['s-cs','s-math'] },
-      { id: 'c6', name: 'Grade 9B', level: 'Grade 9', room: 'Room 301', teacherId: 't8', subjectIds: ['s-math'] }
+    const ingredients = [
+      { id: "i1", name: "Flour", unit: "kg", stock: 40, minStock: 10, costPerUnit: 60, expiryDate: day(-120).slice(0,10) },
+      { id: "i2", name: "Sugar", unit: "kg", stock: 25, minStock: 8, costPerUnit: 55, expiryDate: day(-200).slice(0,10) },
+      { id: "i3", name: "Butter", unit: "kg", stock: 6, minStock: 5, costPerUnit: 480, expiryDate: day(-10).slice(0,10) },
+      { id: "i4", name: "Milk", unit: "ltr", stock: 30, minStock: 10, costPerUnit: 60, expiryDate: day(-3).slice(0,10) },
+      { id: "i5", name: "Dark Chocolate", unit: "kg", stock: 4, minStock: 3, costPerUnit: 700, expiryDate: day(-90).slice(0,10) },
+      { id: "i6", name: "Eggs", unit: "pcs", stock: 180, minStock: 60, costPerUnit: 8, expiryDate: day(-14).slice(0,10) }
     ];
-    var students = [];
-    for (var i = 0; i < 40; i++) {
-      var fn = firstNames[i % firstNames.length];
-      var ln = lastNames[(i * 3) % lastNames.length];
-      students.push({
-        id: 'st' + (i + 1),
-        firstName: fn,
-        lastName: ln,
-        email: (fn + '.' + ln + (i + 1) + '@campora.demo').toLowerCase(),
-        dob: (2010 + (i % 3)) + '-0' + ((i % 9) + 1) + '-1' + (i % 9),
-        classId: classes[i % classes.length].id,
-        guardian: 'Guardian ' + ln,
-        guardianPhone: '555-02' + pad(i + 10),
-        status: i % 13 === 0 ? 'Inactive' : 'Active',
-        enrolled: isoDate(addDays(today, -400 + i * 7))
-      });
-    }
-    var attendance = [];
-    for (var d = 1; d <= 60; d++) {
-      var day = addDays(today, -d);
-      if (day.getDay() === 0 || day.getDay() === 6) continue;
-      students.forEach(function (st, idx) {
-        var r = (idx * 7 + d * 13) % 20;
-        var status = r < 16 ? 'present' : (r < 18 ? 'late' : 'absent');
-        attendance.push({ id: uid('a'), studentId: st.id, classId: st.classId, date: isoDate(day), status: status });
-      });
-    }
-    var exams = [
-      { id: 'e1', name: 'Mid-Term 2025', date: isoDate(addDays(today, -40)) },
-      { id: 'e2', name: 'Final 2025', date: isoDate(addDays(today, 45)) }
+    const suppliers = [
+      { id: "s1", name: "Fresh Mill Co.", contact: "Rahul Mehta", phone: "9810000001", email: "sales@freshmill.test", address: "Industrial Area, Block 4" },
+      { id: "s2", name: "Dairy Valley", contact: "Anita Rao", phone: "9810000002", email: "orders@dairyvalley.test", address: "Dairy Road 12" },
+      { id: "s3", name: "Choco Import House", contact: "Vikram Singh", phone: "9810000003", email: "vikram@chocoimport.test", address: "Port Zone 7" }
     ];
-    var grades = [];
-    students.forEach(function (st, idx) {
-      subjectList.forEach(function (sub, sIdx) {
-        if ((idx + sIdx) % 3 === 0) return;
-        var marks = 45 + ((idx * 11 + sIdx * 17) % 55);
-        grades.push({ id: uid('g'), studentId: st.id, subjectId: sub.id, examId: 'e1', marks: marks, max: 100 });
-      });
-    });
-    var feeStructures = [
-      { id: 'f1', name: 'Tuition – Term 1', amount: 1200, dueDate: isoDate(addDays(today, -30)) },
-      { id: 'f2', name: 'Transport', amount: 300, dueDate: isoDate(addDays(today, 15)) },
-      { id: 'f3', name: 'Lab Fee', amount: 150, dueDate: isoDate(addDays(today, 30)) }
+    const recipes = [
+      { id: "r1", productId: "p2", yield: 10, items: [{ ingredientId: "i1", qty: 5 }, { ingredientId: "i4", qty: 2 }, { ingredientId: "i2", qty: 0.3 }] },
+      { id: "r2", productId: "p1", yield: 5, items: [{ ingredientId: "i1", qty: 1 }, { ingredientId: "i5", qty: 0.6 }, { ingredientId: "i3", qty: 0.4 }, { ingredientId: "i6", qty: 6 }, { ingredientId: "i2", qty: 0.5 }] },
+      { id: "r3", productId: "p3", yield: 20, items: [{ ingredientId: "i1", qty: 2 }, { ingredientId: "i3", qty: 1.2 }, { ingredientId: "i4", qty: 0.5 }] }
     ];
-    var payments = [];
-    students.forEach(function (st, idx) {
-      if (idx % 4 !== 0) {
-        payments.push({ id: uid('p'), studentId: st.id, feeId: 'f1', amount: 1200, date: isoDate(addDays(today, -20 + (idx % 10))), method: 'Card', receipt: 'RCT-' + (1000 + idx) });
-      } else if (idx % 8 === 0) {
-        payments.push({ id: uid('p'), studentId: st.id, feeId: 'f1', amount: 600, date: isoDate(addDays(today, -10)), method: 'Cash', receipt: 'RCT-' + (2000 + idx) });
+    const customers = [
+      { id: "c1", name: "Priya Sharma", phone: "9876500001", email: "priya@mail.test", address: "12 Lake View", birthday: "1990-" + String(now.getMonth()+1).padStart(2,"0") + "-" + String(now.getDate()+2).padStart(2,"0"), points: 240, outstanding: 0 },
+      { id: "c2", name: "Arjun Patel", phone: "9876500002", email: "arjun@mail.test", address: "5 Market Lane", birthday: "1985-03-12", points: 80, outstanding: 350 },
+      { id: "c3", name: "Meera Iyer", phone: "9876500003", email: "meera@mail.test", address: "88 Park Street", birthday: "1995-07-22", points: 15, outstanding: 0 }
+    ];
+    const orders = [
+      { id: "o1", number: "ORD-1001", type: "Custom Cake", customerId: "c1", customerName: "Priya Sharma", phone: "9876500001", description: "2-tier chocolate cake, 'Happy Birthday Aanya'", instructions: "Less sugar, no nuts", deliveryDate: day(-1).slice(0,10), deliveryTime: "18:00", total: 2400, advance: 1000, status: "Preparing", createdAt: day(1), channel: "Walk-in" },
+      { id: "o2", number: "ORD-1002", type: "Online", customerId: "c2", customerName: "Arjun Patel", phone: "9876500002", description: "Bread x3, Croissant x6", instructions: "", deliveryDate: day(0).slice(0,10), deliveryTime: "10:00", total: 690, advance: 0, status: "Pending", createdAt: day(0), channel: "Online" }
+    ];
+    const sales = [];
+    const productionBatches = [];
+    const stockMoves = [];
+    const expenses = [
+      { id: "e1", date: day(0).slice(0,10), category: "Rent", amount: 4500, note: "Shop rent" },
+      { id: "e2", date: day(1).slice(0,10), category: "Electricity", amount: 1200, note: "Monthly bill" },
+      { id: "e3", date: day(2).slice(0,10), category: "Wages", amount: 3000, note: "Helper salary" }
+    ];
+    // seed sales for last 60 days for charts
+    let n = 0;
+    for (let d = 0; d < 60; d++) {
+      const count = 2 + Math.floor(Math.random() * 5);
+      for (let k = 0; k < count; k++) {
+        const p = products[Math.floor(Math.random() * products.length)];
+        const qty = 1 + Math.floor(Math.random() * 4);
+        const total = p.sellPrice * qty;
+        sales.push({ id: "s" + (++n), invoice: "INV-" + String(2000 + n), date: day(d), items: [{ productId: p.id, name: p.name, price: p.sellPrice, qty, subtotal: total }], subtotal: total, discount: 0, tax: 0, total, paid: total, due: 0, method: ["Cash","Card","Bank Transfer"][k % 3], customerId: null, returned: false });
       }
-    });
-    var timetable = [];
-    var days = ['Mon','Tue','Wed','Thu','Fri'];
-    var periods = ['08:30','09:30','10:45','11:45','13:00'];
-    classes.forEach(function (c, ci) {
-      days.forEach(function (day, di) {
-        periods.forEach(function (p, pi) {
-          var sub = subjectList.find(function (s) { return s.id === c.subjectIds[(di + pi) % c.subjectIds.length]; });
-          timetable.push({ id: uid('tt'), classId: c.id, day: day, period: p, subjectId: sub.id, teacherId: c.teacherId });
-        });
-      });
-    });
-    var announcements = [
-      { id: 'n1', title: 'Mid-term results published', body: 'Grades for the mid-term examinations are now available in the Grades section.', audience: 'Students & Parents', pinned: true, date: isoDate(addDays(today, -2)) },
-      { id: 'n2', title: 'Staff meeting Friday', body: 'All teaching staff meet in the library at 15:00 on Friday.', audience: 'Teachers', pinned: false, date: isoDate(addDays(today, -1)) },
-      { id: 'n3', title: 'Fee deadline reminder', body: 'Transport fees are due in two weeks. Please contact the bursar with questions.', audience: 'All', pinned: false, date: isoDate(today) }
-    ];
-    return {
-      version: 1,
-      school: { name: 'Campora Demo High School', address: '12 Learning Way, Springfield', logo: '', academicYear: '2025/2026' },
-      users: [
-        { id: 'u-admin', name: 'Admin User', email: 'admin@campora.demo', password: 'admin123', role: 'Administrator' },
-        { id: 'u-teacher', name: 'Helen Carter', email: 'teacher@campora.demo', password: 'teacher123', role: 'Teacher' },
-        { id: 'u-student', name: 'Amara Adams', email: 'student@campora.demo', password: 'student123', role: 'Student' }
-      ],
-      students: students, teachers: teachers, classes: classes, subjects: subjectList,
-      attendance: attendance, exams: exams, grades: grades,
-      feeStructures: feeStructures, payments: payments,
-      timetable: timetable, announcements: announcements,
-      activity: [
-        { id: uid('act'), text: 'Demo data loaded', time: new Date().toISOString() }
-      ]
-    };
-  }
-
-  function isValidShape(d) {
-    return d && typeof d === 'object' && Array.isArray(d.students) && Array.isArray(d.teachers) &&
-      Array.isArray(d.classes) && Array.isArray(d.attendance) && Array.isArray(d.grades) &&
-      Array.isArray(d.payments) && Array.isArray(d.timetable) && Array.isArray(d.announcements) &&
-      Array.isArray(d.users) && d.school && typeof d.school === 'object';
-  }
-
-  var state = null;
-  var restored = false;
-
-  function save() {
-    try {
-      localStorage.setItem(KEY, JSON.stringify(state));
-    } catch (e) {
-      // Quota or privacy mode; keep data in memory for this page.
     }
+    return { products, ingredients, suppliers, recipes, customers, orders, sales, productionBatches, stockMoves, expenses, purchases: [], settings: { currency: "₹", taxRate: 5, shopName: "Golden Crust Bakery" }, loyaltyRate: 100 };
   }
 
+  let data = load();
   function load() {
-    var raw = null;
-    try { raw = localStorage.getItem(KEY); } catch (e) { raw = null; }
-    if (!raw) { state = seed(); save(); return; }
     try {
-      var parsed = JSON.parse(raw);
-      if (!isValidShape(parsed)) throw new Error('shape');
-      state = parsed;
-    } catch (e) {
-      state = seed();
-      restored = true;
-      save();
-    }
+      const raw = localStorage.getItem(KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) { /* ignore corrupt data */ }
+    const s = seed();
+    localStorage.setItem(KEY, JSON.stringify(s));
+    return s;
   }
+  function save() { localStorage.setItem(KEY, JSON.stringify(data)); }
 
-  function getAll(collection) { return state[collection]; }
-  function findById(collection, id) {
-    return state[collection].find(function (r) { return r.id === id; }) || null;
-  }
-  function upsert(collection, record) {
-    var list = state[collection];
-    var i = list.findIndex(function (r) { return r.id === record.id; });
-    if (i >= 0) list[i] = record; else list.push(record);
-    logActivity('Saved ' + collection.slice(0, -1) + ' ' + (record.name || record.title || record.firstName || record.id));
-    save();
-    return record;
-  }
-  function remove(collection, id) {
-    state[collection] = state[collection].filter(function (r) { return r.id !== id; });
-    logActivity('Deleted ' + collection.slice(0, -1) + ' record');
-    save();
-  }
-  function logActivity(text) {
-    state.activity.unshift({ id: uid('act'), text: text, time: new Date().toISOString() });
-    state.activity = state.activity.slice(0, 30);
-  }
-  function resetDemo() {
-    state = seed();
-    save();
-    try { localStorage.removeItem(SESSION_KEY); } catch (e) { /* ignore */ }
-  }
-
-  // Session helpers (demo auth)
-  function getSession() {
-    try { return JSON.parse(localStorage.getItem(SESSION_KEY) || 'null'); } catch (e) { return null; }
-  }
-  function setSession(s) {
-    try { localStorage.setItem(SESSION_KEY, JSON.stringify(s)); } catch (e) { /* ignore */ }
-  }
-  function clearSession() {
-    try { localStorage.removeItem(SESSION_KEY); } catch (e) { /* ignore */ }
-  }
-
-  load();
-
-  global.CamporaStore = {
-    getAll: getAll,
-    findById: findById,
-    upsert: upsert,
-    remove: remove,
-    save: save,
-    logActivity: logActivity,
-    resetDemo: resetDemo,
-    wasRestored: function () { return restored; },
-    getSession: getSession,
-    setSession: setSession,
-    clearSession: clearSession,
-    getSchool: function () { return state.school; },
-    setSchool: function (s) { state.school = s; logActivity('Updated school profile'); save(); },
-    subjectName: function (id) {
-      var s = subjectList.find(function (x) { return x.id === id; });
-      return s ? s.name : '—';
+  return {
+    uid,
+    all: () => data,
+    get: (col) => data[col],
+    list: (col) => data[col] || [],
+    find: (col, id) => (data[col] || []).find((x) => x.id === id),
+    add(col, item) { item.id = item.id || uid(); data[col].push(item); save(); return item; },
+    update(col, id, patch) {
+      const i = data[col].findIndex((x) => x.id === id);
+      if (i >= 0) { data[col][i] = { ...data[col][i], ...patch }; save(); return data[col][i]; }
+      return null;
     },
-    className: function (id) {
-      var c = state.classes.find(function (x) { return x.id === id; });
-      return c ? c.name : '—';
-    },
-    uid: uid
+    remove(col, id) { data[col] = data[col].filter((x) => x.id !== id); save(); },
+    setSettings(patch) { data.settings = { ...data.settings, ...patch }; save(); },
+    reset() { data = seed(); save(); },
+    save
   };
-})(window);
+})();
