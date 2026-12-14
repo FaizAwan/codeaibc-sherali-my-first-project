@@ -13,14 +13,6 @@ const Store = (() => {
     const now = new Date();
     const day = (n) => new Date(now.getTime() - n * 86400000).toISOString();
     const products = [
-      { id: "p1", name: "Chocolate Truffle Cake", sku: "CAKE-001", barcode: "8900001000011", category: "Cakes", costPrice: 600, sellPrice: 1100, stock: 12, minStock: 4, mfgDate: day(1).slice(0,10), expiryDate: day(-4).slice(0,10), description: "Rich dark chocolate layers with truffle cream.", variations: "1 kg, 500 g", image: "" },
-      { id: "p2", name: "Sourdough Loaf", sku: "BRD-002", barcode: "8900001000028", category: "Bread", costPrice: 80, sellPrice: 180, stock: 25, minStock: 10, mfgDate: day(0).slice(0,10), expiryDate: day(-2).slice(0,10), description: "Naturally leavened country loaf.", variations: "Regular", image: "" },
-      { id: "p3", name: "Butter Croissant", sku: "PST-003", barcode: "8900001000035", category: "Pastries", costPrice: 35, sellPrice: 90, stock: 40, minStock: 15, mfgDate: day(0).slice(0,10), expiryDate: day(-1).slice(0,10), description: "Flaky, buttery laminated dough.", variations: "Plain, Almond", image: "" },
-      { id: "p4", name: "Glazed Donut", sku: "DNT-004", barcode: "8900001000042", category: "Donuts", costPrice: 18, sellPrice: 55, stock: 6, minStock: 12, mfgDate: day(0).slice(0,10), expiryDate: day(-1).slice(0,10), description: "Soft donut with sugar glaze.", variations: "Vanilla, Strawberry", image: "" },
-      { id: "p5", name: "Choco Chip Cookies (6pc)", sku: "CKE-005", barcode: "8900001000059", category: "Cookies", costPrice: 60, sellPrice: 150, stock: 30, minStock: 8, mfgDate: day(2).slice(0,10), expiryDate: day(-20).slice(0,10), description: "Crisp edges, chewy centre.", variations: "6 pc, 12 pc", image: "" },
-      { id: "p6", name: "Vanilla Cupcake", sku: "CUP-006", barcode: "8900001000066", category: "Cupcakes", costPrice: 25, sellPrice: 70, stock: 18, minStock: 10, mfgDate: day(0).slice(0,10), expiryDate: day(-1).slice(0,10), description: "Vanilla sponge with buttercream.", variations: "Single", image: "" },
-      { id: "p7", name: "Masala Chai", sku: "BEV-007", barcode: "8900001000073", category: "Beverages", costPrice: 15, sellPrice: 40, stock: 50, minStock: 10, mfgDate: day(0).slice(0,10), expiryDate: day(-0).slice(0,10), description: "Spiced milk tea.", variations: "Small, Large", image: "" },
-      { id: "p8", name: "Cheese Puff Snack", sku: "SNK-008", barcode: "8900001000080", category: "Snacks", costPrice: 20, sellPrice: 45, stock: 3, minStock: 10, mfgDate: day(3).slice(0,10), expiryDate: day(-10).slice(0,10), description: "Crispy baked cheese puffs.", variations: "Regular", image: "" },
       { id: "p9", name: "Spanish Latte", sku: "BEV-009", barcode: "8900001000097", category: "Beverages", costPrice: 300, sellPrice: 400, stock: 50, minStock: 10, mfgDate: day(0).slice(0,10), expiryDate: day(-0).slice(0,10), description: "Rich espresso blended with condensed milk.", variations: "Hot, Iced", image: "https://i.pinimg.com/1200x/56/6b/1f/566b1f516f4b3f506b4c441ea353f1a6.jpg" },
       { id: "p10", name: "Black Americano", sku: "BEV-010", barcode: "8900001000103", category: "Beverages", costPrice: 250, sellPrice: 350, stock: 50, minStock: 10, mfgDate: day(0).slice(0,10), expiryDate: day(-0).slice(0,10), description: "A bold and smooth espresso diluted with hot water, delivering a rich coffee aroma, deep flavor, and a clean, refreshing finish. Served black, with no milk or sugar.", variations: "Hot, Iced", image: "https://i.pinimg.com/736x/61/a3/b5/61a3b50d987e73f48002a6fd6d104770.jpg" }
     ];
@@ -37,11 +29,8 @@ const Store = (() => {
       { id: "s2", name: "Dairy Valley", contact: "Anita Rao", phone: "9810000002", email: "orders@dairyvalley.test", address: "Dairy Road 12" },
       { id: "s3", name: "Choco Import House", contact: "Vikram Singh", phone: "9810000003", email: "vikram@chocoimport.test", address: "Port Zone 7" }
     ];
-    const recipes = [
-      { id: "r1", productId: "p2", yield: 10, items: [{ ingredientId: "i1", qty: 5 }, { ingredientId: "i4", qty: 2 }, { ingredientId: "i2", qty: 0.3 }] },
-      { id: "r2", productId: "p1", yield: 5, items: [{ ingredientId: "i1", qty: 1 }, { ingredientId: "i5", qty: 0.6 }, { ingredientId: "i3", qty: 0.4 }, { ingredientId: "i6", qty: 6 }, { ingredientId: "i2", qty: 0.5 }] },
-      { id: "r3", productId: "p3", yield: 20, items: [{ ingredientId: "i1", qty: 2 }, { ingredientId: "i3", qty: 1.2 }, { ingredientId: "i4", qty: 0.5 }] }
-    ];
+    // Recipes removed: they referenced products that no longer exist
+    const recipes = [];
     const customers = [
       { id: "c1", name: "Priya Sharma", phone: "9876500001", email: "priya@mail.test", address: "12 Lake View", birthday: "1990-01-01", points: 240, outstanding: 0 },
       { id: "c2", name: "Arjun Patel", phone: "9876500002", email: "arjun@mail.test", address: "5 Market Lane", birthday: "1985-03-12", points: 80, outstanding: 350 },
