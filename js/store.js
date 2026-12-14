@@ -1,9 +1,6 @@
 /* ===== Data store =====
-   Synchronous in-memory store persisted to localStorage, mirrored to Supabase
-   when js/config.js has credentials (see js/db.js). All existing page modules
-   use this API unchanged. */
-window.Pages = window.Pages || {};
-
+   Synchronous in-memory store persisted to localStorage. All page modules
+   use this small API: list / find / add / update / remove / setSettings. */
 const Store = (() => {
   const KEY = "gcbms_v1";
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -70,13 +67,6 @@ const Store = (() => {
       products, ingredients, suppliers, recipes, customers, orders, sales,
       productionBatches, stockMoves, expenses, purchases: [],
       settings: { currency: "₹", taxRate: 5, shopName: "Shaikhs Bakery" },
-      site: {
-        announcement: "Fresh batches every morning — order before 10 am for same-day delivery!",
-        offer: "Buy 6 cupcakes, get 2 free — this week only",
-        about: "Shaikhs Bakery has been baking fresh bread, cakes and snacks with love since day one. We use quality ingredients, traditional recipes and not a single shortcut.",
-        phone: "+91 98765 43210", address: "12 Baker Street, Hyderabad", hours: "Mon–Sun, 7 am – 10 pm",
-        instagram: "https://instagram.com", facebook: "https://facebook.com", whatsapp: "https://wa.me/919876543210"
-      },
       loyaltyRate: 100
     };
   }
@@ -93,24 +83,6 @@ const Store = (() => {
   }
   function save() { localStorage.setItem(KEY, JSON.stringify(data)); }
 
-  // Mirror writes to Supabase (fire-and-forget; local always succeeds first)
-  function mirror(op, col, item) { if (Db.enabled()) Db.push(op, col, item); }
-
-  // On start: if Supabase is configured, refresh local cache from the database
-  if (Db.enabled()) {
-    Db.pull().then((remote) => {
-      if (!remote) return;
-      Db.COLLECTIONS.forEach((col) => { if (remote[col]) data[col] = remote[col]; });
-      if (remote.settings) data.settings = { ...data.settings, ...remote.settings };
-      if (remote.settings && remote.settings.site) {
-        data.site = typeof remote.settings.site === "string"
-          ? JSON.parse(remote.settings.site) : remote.settings.site;
-      }
-      save();
-      if (window.App && App.go) App.go();
-    });
-  }
-
   return {
     uid,
     all: () => data,
@@ -120,30 +92,21 @@ const Store = (() => {
     add(col, item) {
       item.id = item.id || uid();
       data[col].push(item); save();
-      if (Db.enabled() && Db.COLLECTIONS.includes(col)) mirror("upsert", col, item);
       return item;
     },
     update(col, id, patch) {
       const i = data[col].findIndex((x) => x.id === id);
       if (i >= 0) {
         data[col][i] = { ...data[col][i], ...patch }; save();
-        if (Db.enabled() && Db.COLLECTIONS.includes(col)) mirror("upsert", col, data[col][i]);
         return data[col][i];
       }
       return null;
     },
     remove(col, id) {
-      const item = data[col].find((x) => x.id === id);
       data[col] = data[col].filter((x) => x.id !== id); save();
-      if (Db.enabled() && Db.COLLECTIONS.includes(col) && item) mirror("remove", col, item);
     },
     setSettings(patch) {
       data.settings = { ...data.settings, ...patch }; save();
-      if (Db.enabled()) Db.pushSettings(data.settings);
-    },
-    setSite(patch) {
-      data.site = { ...data.site, ...patch }; save();
-      if (Db.enabled()) Db.pushSettings({ site: JSON.stringify(data.site) });
     },
     reset() { data = seed(); save(); },
     save

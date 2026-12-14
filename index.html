@@ -1,365 +1,76 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shaikhs Bakery — Fresh Cakes, Breads &amp; Snacks Daily</title>
-  <meta name="description" content="Shaikhs Bakery bakes fresh cakes, artisan breads, croissants, donuts and snacks every morning. Order online for same-day delivery." />
-  <link rel="canonical" href="./" />
-  <meta name="robots" content="index, follow" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Shaikhs Bakery — Fresh Baked Daily" />
-  <meta property="og:description" content="Fresh cakes, breads and snacks baked every morning. Order online for same-day delivery." />
-  <meta property="og:url" content="./" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Bakery",
-    "name": "Shaikhs Bakery",
-    "description": "Fresh cakes, artisan breads, croissants, donuts and snacks baked daily.",
-    "servesCuisine": "Bakery",
-    "priceRange": "₹₹",
-    "openingHours": "Mo-Su 07:00-22:00",
-    "telephone": "+91 98765 43210",
-    "address": { "@type": "PostalAddress", "streetAddress": "12 Baker Street", "addressLocality": "Hyderabad", "addressCountry": "IN" }
-  }
-  </script>
+  <title>Shaikhs Bakery — Admin Panel</title>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <a class="skip-link" href="#menu">Skip to menu</a>
-
-  <div class="announce" id="announceBar" hidden></div>
-
-  <header class="site-header">
-    <div class="site-header-inner">
-      <a class="site-brand" href="./">
-        <span class="brand-logo"><i class="fa-solid fa-bread-slice"></i></span>
-        <span><strong>Shaikhs Bakery</strong><small class="muted">Fresh baked daily</small></span>
-      </a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="#menu">Menu</a>
-        <a href="#offers">Offers</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo"><i class="fa-solid fa-bread-slice"></i></div>
+        <div>
+          <div class="brand-name">Shaikhs Bakery</div>
+          <div class="brand-sub">Admin Panel</div>
+        </div>
+      </div>
+      <nav class="nav" id="nav">
+        <a href="#dashboard" data-route="dashboard"><i class="fa-solid fa-chart-line"></i><span>Dashboard</span></a>
+        <a href="#pos" data-route="pos"><i class="fa-solid fa-cash-register"></i><span>POS &amp; Sales</span></a>
+        <a href="#products" data-route="products"><i class="fa-solid fa-cake-candles"></i><span>Products</span></a>
+        <a href="#inventory" data-route="inventory"><i class="fa-solid fa-boxes-stacked"></i><span>Inventory</span></a>
+        <a href="#production" data-route="production"><i class="fa-solid fa-industry"></i><span>Production</span></a>
+        <a href="#orders" data-route="orders"><i class="fa-solid fa-receipt"></i><span>Orders</span></a>
+        <a href="#customers" data-route="customers"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+        <a href="#suppliers" data-route="suppliers"><i class="fa-solid fa-truck-field"></i><span>Suppliers</span></a>
+        <a href="#reports" data-route="reports"><i class="fa-solid fa-file-invoice-dollar"></i><span>Reports</span></a>
       </nav>
-      <button class="btn btn-gold" id="cartBtn" aria-label="Open order cart">
-        <i class="fa-solid fa-basket-shopping"></i> Order <span class="cart-count" id="cartCount" hidden>0</span>
-      </button>
+      <div class="sidebar-footer">
+        <button class="btn btn-ghost btn-block" id="resetDataBtn"><i class="fa-solid fa-rotate-left"></i> Reset demo data</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn" id="menuBtn" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+        <div class="page-title" id="pageTitle">Dashboard</div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+          <div class="avatar" title="Admin">SB</div>
+        </div>
+      </header>
+      <main class="content" id="content"></main>
     </div>
-  </header>
+  </div>
 
-  <main>
-    <section class="hero">
-      <div class="hero-inner">
-        <p class="hero-kicker"><i class="fa-solid fa-star"></i> Baked fresh every morning</p>
-        <h1>Fresh cakes, breads &amp; snacks from our oven to your table</h1>
-        <p class="hero-sub">Order online before 10 am for same-day delivery. Traditional recipes, quality ingredients, zero shortcuts.</p>
-        <div class="hero-actions">
-          <a class="btn btn-gold btn-lg" href="#menu"><i class="fa-solid fa-cake-candles"></i> Browse the menu</a>
-          <a class="btn btn-outline btn-lg" href="#contact"><i class="fa-solid fa-phone"></i> Contact us</a>
-        </div>
+  <div class="toast-wrap" id="toastWrap"></div>
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="modalTitle"></h3>
+        <button class="icon-btn" id="modalClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
       </div>
-    </section>
-
-    <section id="offers" class="section offer-strip" hidden>
-      <div class="section-inner"><i class="fa-solid fa-tags"></i> <span id="offerText"></span></div>
-    </section>
-
-    <section id="menu" class="section">
-      <div class="section-inner">
-        <h2>Our menu</h2>
-        <p class="muted">Live from our counter — when something sells out, it shows as unavailable.</p>
-        <div class="filters" id="catFilters" role="tablist" aria-label="Filter by category"></div>
-        <div class="menu-grid" id="menuGrid">
-          <div class="empty"><i class="fa-solid fa-spinner fa-spin"></i> Loading fresh bakes…</div>
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="section section-alt">
-      <div class="section-inner about-grid">
-        <div>
-          <h2>About Shaikhs Bakery</h2>
-          <p id="aboutText">Loading…</p>
-        </div>
-        <ul class="trust-list">
-          <li><i class="fa-solid fa-wheat-awn"></i> Quality ingredients, every batch</li>
-          <li><i class="fa-solid fa-truck-fast"></i> Same-day delivery on morning orders</li>
-          <li><i class="fa-solid fa-heart"></i> Custom cakes for every celebration</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="contact" class="section">
-      <div class="section-inner contact-grid">
-        <div>
-          <h2>Visit or call us</h2>
-          <p><i class="fa-solid fa-location-dot"></i> <span id="cAddr">—</span></p>
-          <p><i class="fa-solid fa-phone"></i> <span id="cPhone">—</span></p>
-          <p><i class="fa-solid fa-clock"></i> <span id="cHours">—</span></p>
-          <div class="socials" id="socials"></div>
-        </div>
-        <div class="card track-card">
-          <h3>Track your order</h3>
-          <label for="trackNo">Order number</label>
-          <div style="display:flex;gap:8px">
-            <input id="trackNo" placeholder="ORD-1003" aria-label="Order number">
-            <button class="btn btn-outline" id="trackBtn">Track</button>
-          </div>
-          <p id="trackResult" class="muted" style="margin-top:10px"></p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div>© <span id="year"></span> Shaikhs Bakery · Baked with love</div>
-    <a href="admin.html" class="muted"><i class="fa-solid fa-lock"></i> Admin</a>
-  </footer>
-
-  <!-- Cart / checkout drawer -->
-  <aside class="cart-drawer" id="cartDrawer" aria-label="Your order" hidden>
-    <div class="cart-head">
-      <h3>Your order</h3>
-      <button class="icon-btn" id="cartClose" aria-label="Close cart"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
     </div>
-    <div id="cartLines" class="cart-lines"></div>
-    <form id="orderForm" class="checkout">
-      <div class="totals-row"><span>Total</span><strong id="cartTotal">₹0</strong></div>
-      <div class="form-group"><label for="oName">Full name</label><input id="oName" required></div>
-      <div class="form-group"><label for="oPhone">Phone</label><input id="oPhone" type="tel" required pattern="[0-9+ ]{8,15}"></div>
-      <div class="form-group"><label for="oAddr">Delivery address</label><input id="oAddr" required></div>
-      <div class="form-group"><label for="oDate">Delivery date</label><input id="oDate" type="date" required></div>
-      <div class="form-group"><label for="oTime">Preferred time</label><input id="oTime" type="time" value="12:00" required></div>
-      <div class="form-group"><label for="oNotes">Notes (allergies, message on cake…)</label><textarea id="oNotes"></textarea></div>
-      <button class="btn btn-gold btn-block" type="submit" id="placeOrder"><i class="fa-solid fa-paper-plane"></i> Place order</button>
-      <p class="muted" id="orderMsg" role="status"></p>
-    </form>
-  </aside>
+  </div>
 
-  <script src="js/config.js"></script>
-  <script src="js/db.js"></script>
-  <script src="js/site.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/pages/dashboard.js"></script>
+  <script src="js/pages/products.js"></script>
+  <script src="js/pages/pos.js"></script>
+  <script src="js/pages/inventory.js"></script>
+  <script src="js/pages/production.js"></script>
+  <script src="js/pages/orders.js"></script>
+  <script src="js/pages/customers.js"></script>
+  <script src="js/pages/suppliers.js"></script>
+  <script src="js/pages/reports.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
-<file path="js/site.js">
-/* ===== Public site: loads products & content, cart, order placement =====
-   Reads from Supabase when configured; otherwise reads the same local demo
-   data the admin panel uses (clearly labelled in the UI). */
-(function () {
-  const $ = (id) => document.getElementById(id);
-  let products = [];
-  let site = {};
-  let settings = {};
-  let cart = [];
-  let catFilter = "";
-
-  const money = (n) => (settings.currency || "₹") + Number(n || 0).toLocaleString("en-IN");
-
-  async function loadData() {
-    if (Db.enabled()) {
-      const remote = await Db.pull();
-      if (remote) {
-        products = remote.products || [];
-        settings = remote.settings || {};
-        if (settings.site) site = typeof settings.site === "string" ? JSON.parse(settings.site) : settings.site;
-        return;
-      }
-    }
-    // Demo fallback: read the local store the admin app uses
-    try {
-      const raw = JSON.parse(localStorage.getItem("gcbms_v1") || "{}");
-      products = raw.products || [];
-      settings = raw.settings || {};
-      site = raw.site || {};
-    } catch { products = []; }
-  }
-
-  function renderContent() {
-    if (site.announcement) { $("announceBar").textContent = site.announcement; $("announceBar").hidden = false; }
-    if (site.offer) { $("offerText").textContent = site.offer; $("offers").hidden = false; }
-    $("aboutText").textContent = site.about || "";
-    $("cAddr").textContent = site.address || "—";
-    $("cPhone").textContent = site.phone || "—";
-    $("cHours").textContent = site.hours || "—";
-    $("year").textContent = new Date().getFullYear();
-    const socials = [];
-    if (site.instagram) socials.push(["instagram", site.instagram]);
-    if (site.facebook) socials.push(["facebook", site.facebook]);
-    if (site.whatsapp) socials.push(["whatsapp", site.whatsapp]);
-    $("socials").innerHTML = socials.map(([icon, url]) =>
-      `<a href="${url}" target="_blank" rel="noopener" aria-label="${icon}"><i class="fa-brands fa-${icon}"></i></a>`).join("");
-  }
-
-  function categories() {
-    return [...new Set(products.map((p) => p.category).filter(Boolean))];
-  }
-
-  function renderFilters() {
-    const cats = categories();
-    $("catFilters").innerHTML = [`<button class="chip ${!catFilter ? "active" : ""}" data-cat="">All</button>`]
-      .concat(cats.map((c) => `<button class="chip ${catFilter === c ? "active" : ""}" data-cat="${c}">${c}</button>`))
-      .join("");
-    document.querySelectorAll("#catFilters .chip").forEach((b) =>
-      b.onclick = () => { catFilter = b.dataset.cat; renderFilters(); renderMenu(); });
-  }
-
-  function renderMenu() {
-    const list = products.filter((p) => !catFilter || p.category === catFilter);
-    $("menuGrid").innerHTML = list.map((p) => {
-      const out = p.stock <= 0;
-      return `
-        <article class="menu-card ${out ? "out" : ""}">
-          <div class="menu-thumb">${p.image ? `<img src="${p.image}" alt="${p.name}" width="280" height="160" loading="lazy">` : `<i class="fa-solid fa-cake-candles"></i>`}</div>
-          <div class="menu-body">
-            <h3>${p.name}</h3>
-            <p class="muted">${p.description || ""}</p>
-            <div class="menu-foot">
-              <span class="price">${money(p.sellPrice)} <small class="muted">${p.variations || ""}</small></span>
-              ${out
-                ? `<span class="badge badge-danger">Out of stock</span>`
-                : `<button class="btn btn-sm btn-gold" data-add="${p.id}"><i class="fa-solid fa-plus"></i> Add</button>`}
-            </div>
-          </div>
-        </article>`;
-    }).join("") || `<div class="empty">No products available right now.</div>`;
-    document.querySelectorAll("[data-add]").forEach((b) =>
-      b.onclick = () => addToCart(products.find((p) => p.id === b.dataset.add)));
-  }
-
-  /* ---- Cart ---- */
-  function addToCart(p) {
-    if (!p || p.stock <= 0) return;
-    const line = cart.find((l) => l.id === p.id);
-    if (line) {
-      if (line.qty >= p.stock) return;
-      line.qty++;
-    } else {
-      cart.push({ id: p.id, name: p.name, price: p.sellPrice, qty: 1 });
-    }
-    renderCart();
-  }
-
-  function renderCart() {
-    const count = cart.reduce((a, l) => a + l.qty, 0);
-    $("cartCount").textContent = count;
-    $("cartCount").hidden = count === 0;
-    $("cartTotal").textContent = money(cart.reduce((a, l) => a + l.price * l.qty, 0));
-    $("cartLines").innerHTML = cart.map((l) => `
-      <div class="cart-line">
-        <div><strong>${l.name}</strong><div class="muted">${money(l.price)} × ${l.qty}</div></div>
-        <div class="qty-ctrl">
-          <button type="button" data-dec="${l.id}" aria-label="Decrease">−</button>
-          <button type="button" data-inc="${l.id}" aria-label="Increase">+</button>
-        </div>
-      </div>`).join("") || `<div class="empty">Cart is empty — add something tasty!</div>`;
-    document.querySelectorAll("[data-inc]").forEach((b) => b.onclick = () => {
-      const l = cart.find((x) => x.id === b.dataset.inc);
-      const p = products.find((x) => x.id === b.dataset.inc);
-      if (l && p && l.qty < p.stock) { l.qty++; renderCart(); }
-    });
-    document.querySelectorAll("[data-dec]").forEach((b) => b.onclick = () => {
-      const l = cart.find((x) => x.id === b.dataset.dec);
-      if (!l) return;
-      l.qty--;
-      if (l.qty <= 0) cart = cart.filter((x) => x.id !== l.id);
-      renderCart();
-    });
-  }
-
-  /* ---- Order placement ---- */
-  async function placeOrder(e) {
-    e.preventDefault();
-    if (!cart.length) { $("orderMsg").textContent = "Your cart is empty."; return; }
-    const btn = $("placeOrder");
-    btn.disabled = true;
-    btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Placing order…`;
-    const total = cart.reduce((a, l) => a + l.price * l.qty, 0);
-    const itemsSummary = cart.map((l) => `${l.name} x${l.qty}`).join(", ");
-    const order = {
-      number: "ORD-" + Date.now().toString(36).toUpperCase(),
-      type: "Online", channel: "Website",
-      customerName: $("oName").value.trim(), phone: $("oPhone").value.trim(),
-      description: itemsSummary, instructions: $("oNotes").value.trim(),
-      deliveryDate: $("oDate").value, deliveryTime: $("oTime").value,
-      total, advance: 0, status: "Pending", createdAt: new Date().toISOString(),
-      items: cart.map((l) => ({ productId: l.id, name: l.name, price: l.price, qty: l.qty, subtotal: l.price * l.qty }))
-    };
-    try {
-      if (Db.enabled()) {
-        // Anonymous insert — allowed by RLS policy on orders
-        const res = await fetch(`${window.SUPABASE_CONFIG.url}/rest/v1/orders?on_conflict=id`, {
-          method: "POST",
-          headers: {
-            apikey: window.SUPABASE_CONFIG.key,
-            Authorization: "Bearer " + (sessionStorage.getItem("sb_access_token") || window.SUPABASE_CONFIG.key),
-            "Content-Type": "application/json",
-            Prefer: "resolution=merge-duplicates,return=minimal"
-          },
-          body: JSON.stringify({ id: order.number, data: order })
-        });
-        if (!res.ok) throw new Error("Could not save order (" + res.status + ")");
-      } else {
-        // Demo mode: write into the same local store the admin panel reads
-        const raw = JSON.parse(localStorage.getItem("gcbms_v1") || "{}");
-        raw.orders = raw.orders || [];
-        order.id = order.number;
-        raw.orders.push(order);
-        localStorage.setItem("gcbms_v1", JSON.stringify(raw));
-      }
-      $("orderMsg").innerHTML = `<span class="badge badge-success">Order placed!</span> Your order number is <strong>${order.number}</strong>. We will call you to confirm.`;
-      cart = [];
-      renderCart();
-    } catch (err) {
-      $("orderMsg").innerHTML = `<span class="badge badge-danger">Sorry, something went wrong.</span> Please call us to order.`;
-      console.warn(err);
-    } finally {
-      btn.disabled = false;
-      btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Place order`;
-    }
-  }
-
-  /* ---- Order tracking ---- */
-  async function track() {
-    const no = $("trackNo").value.trim();
-    if (!no) return;
-    $("trackResult").textContent = "Looking up…";
-    try {
-      let order = null;
-      if (Db.enabled()) {
-        const res = await fetch(`${window.SUPABASE_CONFIG.url}/rest/v1/orders?id=eq.${encodeURIComponent(no)}&select=*`, {
-          headers: { apikey: window.SUPABASE_CONFIG.key, Authorization: "Bearer " + window.SUPABASE_CONFIG.key }
-        });
-        const rows = res.ok ? await res.json() : [];
-        order = rows[0] ? { id: rows[0].id, ...rows[0].data } : null;
-      } else {
-        const raw = JSON.parse(localStorage.getItem("gcbms_v1") || "{}");
-        order = (raw.orders || []).find((o) => o.id === no || o.number === no);
-      }
-      $("trackResult").innerHTML = order
-        ? `Order <strong>${order.number}</strong> status: <span class="badge badge-info">${order.status}</span>`
-        : `No order found with that number.`;
-    } catch {
-      $("trackResult").textContent = "Could not check right now — please call us.";
-    }
-  }
-
-  /* ---- Init ---- */
-  document.addEventListener("DOMContentLoaded", async () => {
-    $("cartBtn").onclick = () => { $("cartDrawer").hidden = !$("cartDrawer").hidden; };
-    $("cartClose").onclick = () => { $("cartDrawer").hidden = true; };
-    $("orderForm").addEventListener("submit", placeOrder);
-    $("trackBtn").onclick = track;
-    $("oDate").min = new Date().toISOString().slice(0, 10);
-    $("oDate").value = new Date().toISOString().slice(0, 10);
-    await loadData();
-    renderContent();
-    renderFilters();
-    renderMenu();
-    renderCart();
-  });
-})();

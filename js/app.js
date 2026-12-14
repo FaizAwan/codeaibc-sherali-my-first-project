@@ -1,5 +1,8 @@
 /* ===== App bootstrap: router, theme, navigation, global modal handling ===== */
 const App = (() => {
+  // Page module registry (each pages/*.js assigns its functions here)
+  window.Pages = window.Pages || {};
+
   const routes = {
     dashboard: { title: "Dashboard", render: () => Pages.dashboard() },
     pos: { title: "POS & Sales", render: () => Pages.pos() },
@@ -11,9 +14,6 @@ const App = (() => {
     suppliers: { title: "Suppliers", render: () => Pages.suppliers() },
     reports: { title: "Reports", render: () => Pages.reports() }
   };
-
-  // Page module registry (each pages/*.js assigns its functions here)
-  window.Pages = window.Pages || {};
 
   let current = null;
 
