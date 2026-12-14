@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Panel | Shaikhs Bakery</title>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Login gate: hidden after successful sign-in -->
+  <div class="auth-gate" id="authGate">
+    <form class="auth-card" id="authForm" autocomplete="on">
+      <div class="brand-logo" style="margin:0 auto 14px"><i class="fa-solid fa-bread-slice"></i></div>
+      <h1>Admin Login</h1>
+      <p class="muted">Shaikhs Bakery management panel</p>
+      <div class="form-group"><label for="authEmail">Email</label>
+        <input id="authEmail" name="email" type="email" required placeholder="admin@shaikhsbakery.test"></div>
+      <div class="form-group"><label for="authPass">Password</label>
+        <input id="authPass" name="password" type="password" required minlength="8" placeholder="••••••••"></div>
+      <button class="btn btn-gold btn-block" id="authBtn" type="submit"><i class="fa-solid fa-lock"></i> Sign in</button>
+      <p class="auth-error" id="authError" role="alert"></p>
+      <p class="muted" style="font-size:12px" id="authHint">Demo mode: admin@shaikhsbakery.test / demo1234</p>
+      <a href="index.html" class="muted" style="font-size:13px"><i class="fa-solid fa-arrow-left"></i> Back to website</a>
+    </form>
+  </div>
+
+  <div class="app" id="app" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo"><i class="fa-solid fa-bread-slice"></i></div>
+        <div>
+          <div class="brand-name">Shaikhs Bakery</div>
+          <div class="brand-sub">Admin Panel</div>
+        </div>
+      </div>
+      <nav class="nav" id="nav">
+        <a href="#dashboard" data-route="dashboard"><i class="fa-solid fa-chart-line"></i><span>Dashboard</span></a>
+        <a href="#pos" data-route="pos"><i class="fa-solid fa-cash-register"></i><span>POS &amp; Sales</span></a>
+        <a href="#products" data-route="products"><i class="fa-solid fa-cake-candles"></i><span>Products</span></a>
+        <a href="#inventory" data-route="inventory"><i class="fa-solid fa-boxes-stacked"></i><span>Inventory</span></a>
+        <a href="#production" data-route="production"><i class="fa-solid fa-industry"></i><span>Production</span></a>
+        <a href="#orders" data-route="orders"><i class="fa-solid fa-receipt"></i><span>Orders</span></a>
+        <a href="#customers" data-route="customers"><i class="fa-solid fa-users"></i><span>Customers</span></a>
+        <a href="#suppliers" data-route="suppliers"><i class="fa-solid fa-truck-field"></i><span>Suppliers</span></a>
+        <a href="#reports" data-route="reports"><i class="fa-solid fa-file-invoice-dollar"></i><span>Reports</span></a>
+        <a href="#settings" data-route="settings"><i class="fa-solid fa-gear"></i><span>Content &amp; Settings</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="btn btn-ghost btn-block" href="index.html" style="margin-bottom:8px"><i class="fa-solid fa-globe"></i> View website</a>
+        <button class="btn btn-ghost btn-block" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+        <button class="btn btn-outline btn-block" id="resetDataBtn" style="margin-top:8px"><i class="fa-solid fa-rotate-left"></i> Reset demo data</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn" id="menuBtn" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+        <div class="page-title" id="pageTitle">Dashboard</div>
+        <div class="topbar-actions">
+          <span class="badge badge-warning" id="modeBadge" hidden>Demo data</span>
+          <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+          <div class="avatar" title="Admin">SB</div>
+        </div>
+      </header>
+      <main class="content" id="content"></main>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="modalTitle"></h3>
+        <button class="icon-btn" id="modalClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/pages/dashboard.js"></script>
+  <script src="js/pages/products.js"></script>
+  <script src="js/pages/pos.js"></script>
+  <script src="js/pages/inventory.js"></script>
+  <script src="js/pages/production.js"></script>
+  <script src="js/pages/orders.js"></script>
+  <script src="js/pages/customers.js"></script>
+  <script src="js/pages/suppliers.js"></script>
+  <script src="js/pages/reports.js"></script>
+  <script src="js/pages/settings.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin-auth.js"></script>
+</body>
+</html>
+<file path="js/admin-auth.js">
+/* ===== Admin auth gate =====
+   Blocks the admin panel until sign-in succeeds. Uses Supabase Auth when
+   configured; otherwise a documented demo credential (session only). */
+(function () {
+  const gate = document.getElementById("authGate");
+  const app = document.getElementById("app");
+  const form = document.getElementById("authForm");
+  const err = document.getElementById("authError");
+  const btn = document.getElementById("authBtn");
+  const hint = document.getElementById("authHint");
+
+  if (!Db.enabled()) {
+    hint.textContent = "Demo mode (no Supabase configured) — sign in with admin@shaikhsbakery.test / demo1234. Data is saved only in this browser.";
+  } else {
+    hint.textContent = "Sign in with your Supabase admin account.";
+  }
+
+  function unlock() {
+    gate.hidden = true;
+    app.hidden = false;
+  }
+
+  Db.getUser().then((u) => { if (u) unlock(); });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    err.textContent = "";
+    btn.disabled = true;
+    btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Signing in…`;
+    const email = form.email.value.trim();
+    const password = form.password.value;
+    const res = await Db.signIn(email, password);
+    btn.disabled = false;
+    btn.innerHTML = `<i class="fa-solid fa-lock"></i> Sign in`;
+    if (res.ok) {
+      unlock();
+      Utils.toast("Welcome back!", "success");
+    } else {
+      err.textContent = res.error || "Login failed";
+    }
+  });
+
+  document.getElementById("logoutBtn").onclick = async () => {
+    await Db.signOut();
+    location.reload();
+  };
+
+  // Flag demo mode in the topbar so nobody mistakes local data for live data
+  if (!Db.enabled()) {
+    const badge = document.getElementById("modeBadge");
+    if (badge) badge.hidden = false;
+  }
+})();

@@ -1,10 +1,7 @@
-/* ===== Data store (localStorage) =====
-   All app data lives in one object persisted to localStorage.
-   Access it via Store.get(), Store.set(), Store.add(), etc. */
-
-// Create the shared page registry early. Every js/pages/*.js file adds
-// its render function here (e.g. Pages.products = ...), and those files
-// load BEFORE app.js, so the registry must exist before they run.
+/* ===== Data store =====
+   Synchronous in-memory store persisted to localStorage, mirrored to Supabase
+   when js/config.js has credentials (see js/db.js). All existing page modules
+   use this API unchanged. */
 window.Pages = window.Pages || {};
 
 const Store = (() => {
@@ -15,7 +12,7 @@ const Store = (() => {
     const now = new Date();
     const day = (n) => new Date(now.getTime() - n * 86400000).toISOString();
     const products = [
-      { id: "p1", name: "Chocolate Truffle Cake", sku: "CAKE-001", barcode: "8900001000011", category: "Cakes", costPrice: 600, sellPrice: 1100, stock: 12, minStock: 4, mfgDate: day(1).slice(0,10), expiryDate: day(-4).slice(0,10), description: "Rich dark chocolate layers with truffle cream.", variations: "1 kg, 500 g", image: "", },
+      { id: "p1", name: "Chocolate Truffle Cake", sku: "CAKE-001", barcode: "8900001000011", category: "Cakes", costPrice: 600, sellPrice: 1100, stock: 12, minStock: 4, mfgDate: day(1).slice(0,10), expiryDate: day(-4).slice(0,10), description: "Rich dark chocolate layers with truffle cream.", variations: "1 kg, 500 g", image: "" },
       { id: "p2", name: "Sourdough Loaf", sku: "BRD-002", barcode: "8900001000028", category: "Bread", costPrice: 80, sellPrice: 180, stock: 25, minStock: 10, mfgDate: day(0).slice(0,10), expiryDate: day(-2).slice(0,10), description: "Naturally leavened country loaf.", variations: "Regular", image: "" },
       { id: "p3", name: "Butter Croissant", sku: "PST-003", barcode: "8900001000035", category: "Pastries", costPrice: 35, sellPrice: 90, stock: 40, minStock: 15, mfgDate: day(0).slice(0,10), expiryDate: day(-1).slice(0,10), description: "Flaky, buttery laminated dough.", variations: "Plain, Almond", image: "" },
       { id: "p4", name: "Glazed Donut", sku: "DNT-004", barcode: "8900001000042", category: "Donuts", costPrice: 18, sellPrice: 55, stock: 6, minStock: 12, mfgDate: day(0).slice(0,10), expiryDate: day(-1).slice(0,10), description: "Soft donut with sugar glaze.", variations: "Vanilla, Strawberry", image: "" },
@@ -43,7 +40,7 @@ const Store = (() => {
       { id: "r3", productId: "p3", yield: 20, items: [{ ingredientId: "i1", qty: 2 }, { ingredientId: "i3", qty: 1.2 }, { ingredientId: "i4", qty: 0.5 }] }
     ];
     const customers = [
-      { id: "c1", name: "Priya Sharma", phone: "9876500001", email: "priya@mail.test", address: "12 Lake View", birthday: "1990-" + String(now.getMonth()+1).padStart(2,"0") + "-" + String(now.getDate()+2).padStart(2,"0"), points: 240, outstanding: 0 },
+      { id: "c1", name: "Priya Sharma", phone: "9876500001", email: "priya@mail.test", address: "12 Lake View", birthday: "1990-01-01", points: 240, outstanding: 0 },
       { id: "c2", name: "Arjun Patel", phone: "9876500002", email: "arjun@mail.test", address: "5 Market Lane", birthday: "1985-03-12", points: 80, outstanding: 350 },
       { id: "c3", name: "Meera Iyer", phone: "9876500003", email: "meera@mail.test", address: "88 Park Street", birthday: "1995-07-22", points: 15, outstanding: 0 }
     ];
@@ -59,7 +56,6 @@ const Store = (() => {
       { id: "e2", date: day(1).slice(0,10), category: "Electricity", amount: 1200, note: "Monthly bill" },
       { id: "e3", date: day(2).slice(0,10), category: "Wages", amount: 3000, note: "Helper salary" }
     ];
-    // seed sales for last 60 days for charts
     let n = 0;
     for (let d = 0; d < 60; d++) {
       const count = 2 + Math.floor(Math.random() * 5);
@@ -70,7 +66,19 @@ const Store = (() => {
         sales.push({ id: "s" + (++n), invoice: "INV-" + String(2000 + n), date: day(d), items: [{ productId: p.id, name: p.name, price: p.sellPrice, qty, subtotal: total }], subtotal: total, discount: 0, tax: 0, total, paid: total, due: 0, method: ["Cash","Card","Bank Transfer"][k % 3], customerId: null, returned: false });
       }
     }
-    return { products, ingredients, suppliers, recipes, customers, orders, sales, productionBatches, stockMoves, expenses, purchases: [], settings: { currency: "₹", taxRate: 5, shopName: "Golden Crust Bakery" }, loyaltyRate: 100 };
+    return {
+      products, ingredients, suppliers, recipes, customers, orders, sales,
+      productionBatches, stockMoves, expenses, purchases: [],
+      settings: { currency: "₹", taxRate: 5, shopName: "Shaikhs Bakery" },
+      site: {
+        announcement: "Fresh batches every morning — order before 10 am for same-day delivery!",
+        offer: "Buy 6 cupcakes, get 2 free — this week only",
+        about: "Shaikhs Bakery has been baking fresh bread, cakes and snacks with love since day one. We use quality ingredients, traditional recipes and not a single shortcut.",
+        phone: "+91 98765 43210", address: "12 Baker Street, Hyderabad", hours: "Mon–Sun, 7 am – 10 pm",
+        instagram: "https://instagram.com", facebook: "https://facebook.com", whatsapp: "https://wa.me/919876543210"
+      },
+      loyaltyRate: 100
+    };
   }
 
   let data = load();
@@ -85,20 +93,58 @@ const Store = (() => {
   }
   function save() { localStorage.setItem(KEY, JSON.stringify(data)); }
 
+  // Mirror writes to Supabase (fire-and-forget; local always succeeds first)
+  function mirror(op, col, item) { if (Db.enabled()) Db.push(op, col, item); }
+
+  // On start: if Supabase is configured, refresh local cache from the database
+  if (Db.enabled()) {
+    Db.pull().then((remote) => {
+      if (!remote) return;
+      Db.COLLECTIONS.forEach((col) => { if (remote[col]) data[col] = remote[col]; });
+      if (remote.settings) data.settings = { ...data.settings, ...remote.settings };
+      if (remote.settings && remote.settings.site) {
+        data.site = typeof remote.settings.site === "string"
+          ? JSON.parse(remote.settings.site) : remote.settings.site;
+      }
+      save();
+      if (window.App && App.go) App.go();
+    });
+  }
+
   return {
     uid,
     all: () => data,
     get: (col) => data[col],
     list: (col) => data[col] || [],
     find: (col, id) => (data[col] || []).find((x) => x.id === id),
-    add(col, item) { item.id = item.id || uid(); data[col].push(item); save(); return item; },
+    add(col, item) {
+      item.id = item.id || uid();
+      data[col].push(item); save();
+      if (Db.enabled() && Db.COLLECTIONS.includes(col)) mirror("upsert", col, item);
+      return item;
+    },
     update(col, id, patch) {
       const i = data[col].findIndex((x) => x.id === id);
-      if (i >= 0) { data[col][i] = { ...data[col][i], ...patch }; save(); return data[col][i]; }
+      if (i >= 0) {
+        data[col][i] = { ...data[col][i], ...patch }; save();
+        if (Db.enabled() && Db.COLLECTIONS.includes(col)) mirror("upsert", col, data[col][i]);
+        return data[col][i];
+      }
       return null;
     },
-    remove(col, id) { data[col] = data[col].filter((x) => x.id !== id); save(); },
-    setSettings(patch) { data.settings = { ...data.settings, ...patch }; save(); },
+    remove(col, id) {
+      const item = data[col].find((x) => x.id === id);
+      data[col] = data[col].filter((x) => x.id !== id); save();
+      if (Db.enabled() && Db.COLLECTIONS.includes(col) && item) mirror("remove", col, item);
+    },
+    setSettings(patch) {
+      data.settings = { ...data.settings, ...patch }; save();
+      if (Db.enabled()) Db.pushSettings(data.settings);
+    },
+    setSite(patch) {
+      data.site = { ...data.site, ...patch }; save();
+      if (Db.enabled()) Db.pushSettings({ site: JSON.stringify(data.site) });
+    },
     reset() { data = seed(); save(); },
     save
   };
