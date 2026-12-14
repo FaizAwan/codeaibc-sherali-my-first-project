@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shaikhs Bakery — Fresh Baked Daily</title>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="shop-nav">
+    <div class="brand" style="padding:0">
+      <div class="brand-logo"><i class="fa-solid fa-bread-slice"></i></div>
+      <div>
+        <div class="brand-name">Shaikhs Bakery</div>
+        <div class="brand-sub">Fresh baked daily</div>
+      </div>
+    </div>
+    <a href="index.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-lock"></i> Admin</a>
+  </header>
+
+  <section class="shop-hero">
+    <h1>Baked fresh every morning</h1>
+    <p>Cakes, breads, pastries, cookies and beverages — made with love, served with a smile.</p>
+  </section>
+
+  <main class="shop-main">
+    <div class="toolbar">
+      <div class="search"><i class="fa-solid fa-magnifying-glass"></i>
+        <input id="shopSearch" placeholder="Search cakes, bread, coffee..." aria-label="Search products"></div>
+      <select id="shopCat" aria-label="Filter by category" style="max-width:200px">
+        <option value="">All categories</option>
+      </select>
+    </div>
+    <div class="shop-grid" id="shopGrid"></div>
+    <p class="empty" id="shopEmpty" style="display:none">No products match your search.</p>
+  </main>
+
+  <footer class="shop-foot">
+    <div>© <span id="yr"></span> Shaikhs Bakery · Fresh baked daily</div>
+    <div class="muted">Visit us in store or call to place an order</div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>
