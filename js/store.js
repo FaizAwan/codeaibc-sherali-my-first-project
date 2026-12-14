@@ -1,6 +1,10 @@
 /* ===== Data store =====
    Synchronous in-memory store persisted to localStorage. All page modules
    use this small API: list / find / add / update / remove / setSettings. */
+
+// Pages registry must exist before any pages/*.js script runs (app.js loads last)
+window.Pages = window.Pages || {};
+
 const Store = (() => {
   const KEY = "gcbms_v1";
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
