@@ -1,13 +1,13 @@
 /* ===== Shared helpers ===== */
 const Utils = {
   money(n) {
-    const c = (Store.get("settings") || {}).currency || "₹";
-    return c + Number(n || 0).toLocaleString("en-IN", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    const c = (Store.get("settings") || {}).currency || "Rs ";
+    return c + Number(n || 0).toLocaleString("en-PK", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
   },
-  num(n, d = 2) { return Number(n || 0).toLocaleString("en-IN", { maximumFractionDigits: d }); },
+  num(n, d = 2) { return Number(n || 0).toLocaleString("en-PK", { maximumFractionDigits: d }); },
   today() { return new Date().toISOString().slice(0, 10); },
-  dateStr(d) { return d ? new Date(d).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "-"; },
-  dateTimeStr(d) { return d ? new Date(d).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "-"; },
+  dateStr(d) { return d ? new Date(d).toLocaleDateString("en-PK", { day: "2-digit", month: "short", year: "numeric" }) : "-"; },
+  dateTimeStr(d) { return d ? new Date(d).toLocaleString("en-PK", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "-"; },
   daysUntil(dateStr) {
     if (!dateStr) return null;
     return Math.ceil((new Date(dateStr) - new Date(Utils.today())) / 86400000);

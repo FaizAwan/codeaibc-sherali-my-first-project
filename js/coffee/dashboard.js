@@ -16,7 +16,7 @@ const CoffeeDashboard = (() => {
 
   function render(content) {
     const s = stats();
-    const money = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+    const money = (n) => "Rs " + Math.round(n).toLocaleString("en-PK");
     const stat = (icon, cls, label, value, note) => `
       <div class="cf-card"><div class="cf-stat">
         <div class="cf-stat-icon ${cls}"><i class="fa-solid ${icon}"></i></div>
@@ -55,7 +55,7 @@ const CoffeeDashboard = (() => {
               <span style="min-width:45%;display:flex;align-items:center;gap:10px">
                 <span class="cf-progress" style="flex:1;height:8px;background:var(--cream-2);border-radius:8px;overflow:hidden">
                   <span style="display:block;height:100%;width:${pct}%;background:linear-gradient(90deg,#c9962e,#e6b954)"></span></span>
-                <strong>₹${profit}</strong></span></div>`;
+                <strong>Rs ${profit}</strong></span></div>`;
           }).join("") || `<div class="cf-empty">No products yet</div>`}
         </div>
       </div>`;

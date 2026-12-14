@@ -6,7 +6,7 @@ const CoffeeProducts = (() => {
 
   const profit = (p) => p.sellPrice - p.costPrice;
   const margin = (p) => p.sellPrice > 0 ? ((profit(p) / p.sellPrice) * 100) : 0;
-  const money = (n) => "₹" + Number(n || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+  const money = (n) => "Rs " + Number(n || 0).toLocaleString("en-PK", { maximumFractionDigits: 2 });
 
   function form(p = {}) {
     return `
@@ -14,8 +14,8 @@ const CoffeeProducts = (() => {
         <div><label>Coffee name</label><input name="name" value="${p.name || ""}" required></div>
         <div><label>Category</label><select name="category">
           ${CATEGORIES.map((c) => `<option ${p.category === c ? "selected" : ""}>${c}</option>`).join("")}</select></div>
-        <div><label>Cost price (₹)</label><input type="number" step="0.01" min="0" name="costPrice" value="${p.costPrice ?? 0}"></div>
-        <div><label>Selling price (₹)</label><input type="number" step="0.01" min="0" name="sellPrice" value="${p.sellPrice ?? 0}"></div>
+        <div><label>Cost price (Rs)</label><input type="number" step="0.01" min="0" name="costPrice" value="${p.costPrice ?? 0}"></div>
+        <div><label>Selling price (Rs)</label><input type="number" step="0.01" min="0" name="sellPrice" value="${p.sellPrice ?? 0}"></div>
         <div><label>Stock quantity</label><input type="number" min="0" name="stock" value="${p.stock ?? 0}"></div>
         <div><label>Barcode (leave blank to auto-generate)</label><input name="barcode" value="${p.barcode || ""}" placeholder="13-digit EAN-13"></div>
         <div class="full"><label>Image URL</label><input name="image" value="${p.image || ""}" placeholder="https://..."></div>

@@ -61,7 +61,7 @@ const Store = (() => {
     return {
       products, ingredients, suppliers, recipes, customers, orders, sales,
       productionBatches, stockMoves, expenses, purchases: [],
-      settings: { currency: "₹", taxRate: 5, shopName: "Shaikhs Bakery" },
+      settings: { currency: "Rs ", taxRate: 5, shopName: "Shaikhs Bakery" },
       loyaltyRate: 100
     };
   }
