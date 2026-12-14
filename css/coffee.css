@@ -1,0 +1,192 @@
+/* ===== Coffee Shop Manager — design system ===== */
+:root {
+  --coffee-dark: #3b2314;
+  --coffee: #6f4e37;
+  --coffee-2: #8b6244;
+  --cream: #f7f0e3;
+  --cream-2: #efe4d0;
+  --white: #ffffff;
+  --gold: #c9962e;
+  --text: #3b2314;
+  --muted: #8a7460;
+  --border: #e6d8c3;
+  --success: #3c9d5d;
+  --warning: #d99a1f;
+  --danger: #c04a3a;
+  --info: #3d7fbf;
+  --shadow: 0 6px 22px rgba(59, 35, 20, .10);
+  --radius: 14px;
+  --tr: all .25s ease;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  background: var(--cream); color: var(--text); min-height: 100vh;
+}
+a { color: var(--coffee-2); text-decoration: none; }
+h1, h2, h3 { line-height: 1.2; }
+.muted { color: var(--muted); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* Topbar */
+.cf-topbar {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  padding: 14px 24px; background: var(--coffee-dark); color: #f7f0e3;
+  position: sticky; top: 0; z-index: 30;
+}
+.cf-brand { display: flex; align-items: center; gap: 12px; }
+.cf-logo {
+  width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+  background: linear-gradient(135deg, #c9962e, #e6b954); color: var(--coffee-dark); font-size: 20px;
+}
+.cf-name { font-weight: 800; }
+.cf-sub { font-size: 12px; color: #cdb694; }
+.cf-tabs { display: flex; gap: 6px; flex: 1; }
+.cf-tab {
+  padding: 9px 16px; border-radius: 10px; border: none; cursor: pointer;
+  background: transparent; color: #e6d6b5; font-weight: 600; font-size: 14px;
+  font-family: inherit; transition: var(--tr); display: inline-flex; gap: 8px; align-items: center;
+}
+.cf-tab:hover { background: rgba(255,255,255,.08); color: #fff; }
+.cf-tab.active { background: var(--gold); color: var(--coffee-dark); }
+.cf-top-actions { display: flex; align-items: center; gap: 10px; }
+.cf-badge {
+  background: rgba(60,157,93,.2); color: #9fe0b6; padding: 5px 12px;
+  border-radius: 20px; font-size: 12px; font-weight: 700;
+}
+.cf-badge.cloud { background: rgba(61,127,191,.25); color: #a8cdf0; }
+
+/* Buttons & inputs */
+.cf-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 16px; border-radius: 10px; border: 1px solid transparent;
+  font-weight: 600; font-size: 14px; cursor: pointer; font-family: inherit;
+  background: var(--coffee); color: #fff; transition: var(--tr);
+}
+.cf-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.cf-btn-gold { background: linear-gradient(135deg, #c9962e, #e6b954); color: var(--coffee-dark); }
+.cf-btn-outline { background: transparent; color: var(--coffee); border-color: var(--border); }
+.cf-btn-danger { background: var(--danger); color: #fff; }
+.cf-btn-success { background: var(--success); color: #fff; }
+.cf-btn-sm { padding: 6px 10px; font-size: 12px; }
+.cf-icon-btn {
+  width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--white); color: var(--text); cursor: pointer; display: inline-grid; place-items: center;
+  transition: var(--tr);
+}
+.cf-icon-btn:hover { color: var(--gold); }
+input, select, textarea {
+  width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--white); color: var(--text); font-family: inherit; font-size: 14px;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,150,46,.2); }
+label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--muted); }
+.cf-form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.cf-form-grid .full { grid-column: 1 / -1; }
+
+/* Layout */
+.cf-main { max-width: 1200px; margin: 0 auto; padding: 24px 20px 60px; }
+.cf-section-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.cf-section-head h2 { font-size: 24px; }
+.cf-grid { display: grid; gap: 16px; }
+.cf-grid-5 { grid-template-columns: repeat(5, 1fr); }
+.cf-grid-2 { grid-template-columns: repeat(2, 1fr); }
+.cf-card {
+  background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px; box-shadow: var(--shadow);
+}
+.cf-stat { display: flex; align-items: center; gap: 14px; }
+.cf-stat-icon {
+  width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center;
+  color: #fff; font-size: 18px; flex-shrink: 0;
+}
+.cf-stat-label { font-size: 12px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .4px; }
+.cf-stat-value { font-size: 22px; font-weight: 800; margin-top: 2px; }
+.cf-stat-note { font-size: 12px; color: var(--muted); }
+.bg-coffee { background: linear-gradient(135deg, #6f4e37, #8b6244); }
+.bg-gold { background: linear-gradient(135deg, #c9962e, #e6b954); }
+.bg-green { background: linear-gradient(135deg, #3c9d5d, #58b97a); }
+.bg-red { background: linear-gradient(135deg, #c04a3a, #dd6f60); }
+.bg-blue { background: linear-gradient(135deg, #3d7fbf, #5b9bd5); }
+
+/* Toolbar & table */
+.cf-toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.cf-search { position: relative; flex: 1; min-width: 220px; }
+.cf-search input { padding-left: 36px; }
+.cf-search i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+.cf-toolbar select { max-width: 200px; }
+.cf-table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th { font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
+tr:hover td { background: rgba(201,150,46,.05); }
+td.num, th.num { text-align: right; }
+.cf-row-actions { display: flex; gap: 6px; }
+
+/* Badges */
+.cf-badge-cat { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; background: rgba(111,78,55,.12); color: var(--coffee); }
+.cf-badge-ok { background: rgba(60,157,93,.15); color: var(--success); padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+.cf-badge-low { background: rgba(217,154,31,.18); color: #a3720e; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+.cf-badge-out { background: rgba(192,74,58,.15); color: var(--danger); padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+
+/* Product cards */
+.cf-products { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+.cf-pcard {
+  background: var(--white); border: 1px solid var(--border); border-radius: 16px;
+  overflow: hidden; box-shadow: var(--shadow); transition: var(--tr); display: flex; flex-direction: column;
+}
+.cf-pcard:hover { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(59,35,20,.16); }
+.cf-pimg { aspect-ratio: 4 / 3; background: var(--cream-2); overflow: hidden; display: grid; place-items: center; color: var(--gold); font-size: 44px; }
+.cf-pimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cf-pbody { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.cf-pbody h3 { font-size: 17px; }
+.cf-barcode-txt { font-size: 12px; letter-spacing: 2px; color: var(--muted); font-family: monospace; }
+.cf-price-row { display: flex; justify-content: space-between; align-items: baseline; }
+.cf-price { font-weight: 800; color: var(--coffee); font-size: 18px; }
+.cf-profit { font-size: 12px; font-weight: 700; color: var(--success); }
+.cf-pfoot { display: flex; gap: 6px; margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--border); }
+
+/* Modal & toast */
+.cf-modal-backdrop {
+  position: fixed; inset: 0; background: rgba(30,18,8,.55); display: none;
+  align-items: center; justify-content: center; z-index: 100; padding: 16px; backdrop-filter: blur(3px);
+}
+.cf-modal-backdrop.open { display: flex; }
+.cf-modal {
+  background: var(--white); border-radius: 18px; width: 100%; max-width: 620px;
+  max-height: 90vh; display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+.cf-modal-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+.cf-modal-body { padding: 20px; overflow-y: auto; }
+.cf-modal-foot { padding: 14px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+.cf-toast-wrap { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 10px; z-index: 200; }
+.cf-toast {
+  background: var(--coffee-dark); color: #fff; padding: 12px 18px; border-radius: 10px;
+  font-size: 14px; min-width: 220px; border-left: 4px solid var(--gold); box-shadow: 0 10px 30px rgba(0,0,0,.3);
+}
+.cf-toast.success { border-left-color: var(--success); }
+.cf-toast.error { border-left-color: var(--danger); }
+.cf-detail-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; background: var(--cream-2); }
+.cf-barcode-box { text-align: center; padding: 14px; background: var(--cream); border-radius: 12px; margin-top: 12px; }
+.cf-barcode-box svg { max-width: 100%; height: auto; }
+.cf-kv { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px dashed var(--border); font-size: 14px; }
+.cf-kv:last-child { border-bottom: none; }
+.cf-empty { text-align: center; padding: 40px; color: var(--muted); }
+
+/* Print: only the barcode label */
+@media print {
+  body * { visibility: hidden; }
+  #cfPrintArea, #cfPrintArea * { visibility: visible; }
+  #cfPrintArea { position: absolute; left: 0; top: 40px; width: 100%; text-align: center; }
+}
+
+/* Responsive */
+@media (max-width: 1000px) { .cf-grid-5 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 720px) {
+  .cf-topbar { padding: 12px 14px; }
+  .cf-tabs { order: 3; width: 100%; }
+  .cf-main { padding: 16px 12px 50px; }
+  .cf-grid-5, .cf-grid-2 { grid-template-columns: 1fr; }
+  .cf-form-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

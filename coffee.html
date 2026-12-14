@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffee Shop — Inventory &amp; Product Management</title>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/coffee.css" />
+</head>
+<body>
+  <header class="cf-topbar">
+    <div class="cf-brand">
+      <div class="cf-logo"><i class="fa-solid fa-mug-hot"></i></div>
+      <div>
+        <div class="cf-name">Coffee Shop Manager</div>
+        <div class="cf-sub">Inventory &amp; Product Management</div>
+      </div>
+    </div>
+    <nav class="cf-tabs">
+      <button class="cf-tab active" data-tab="dashboard"><i class="fa-solid fa-chart-line"></i> Dashboard</button>
+      <button class="cf-tab" data-tab="products"><i class="fa-solid fa-mug-saucer"></i> Products</button>
+    </nav>
+    <div class="cf-top-actions">
+      <span class="cf-badge" id="cfSyncBadge" title="Storage status"><i class="fa-solid fa-database"></i> Local</span>
+      <a href="index.html" class="cf-btn cf-btn-outline cf-btn-sm"><i class="fa-solid fa-store"></i> Bakery Admin</a>
+    </div>
+  </header>
+
+  <main class="cf-main" id="cfContent"></main>
+
+  <div class="cf-toast-wrap" id="cfToastWrap"></div>
+
+  <div class="cf-modal-backdrop" id="cfModalBackdrop">
+    <div class="cf-modal" role="dialog" aria-modal="true">
+      <div class="cf-modal-head">
+        <h3 id="cfModalTitle"></h3>
+        <button class="cf-icon-btn" id="cfModalClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="cf-modal-body" id="cfModalBody"></div>
+      <div class="cf-modal-foot" id="cfModalFoot"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/coffee/store.js"></script>
+  <script src="js/coffee/barcode.js"></script>
+  <script src="js/coffee/dashboard.js"></script>
+  <script src="js/coffee/products.js"></script>
+  <script src="js/coffee/app.js"></script>
+</body>
+</html>
