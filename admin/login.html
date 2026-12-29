@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login — Shaikhs Bakery</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <div class="login-gate">
+    <form class="login-card" id="authForm" autocomplete="on">
+      <div class="brand-logo" style="margin:0 auto 14px"><i class="fa-solid fa-bread-slice"></i></div>
+      <h2 id="authTitle">Staff sign in</h2>
+      <p class="muted" id="authSub">Shaikhs Bakery admin area</p>
+      <p id="authErr" class="login-err hidden"></p>
+
+      <!-- First-run only: create the admin account (no default credentials exist) -->
+      <div id="setupFields" class="hidden">
+        <label for="suUser">Choose admin username</label>
+        <input id="suUser" autocomplete="username" required minlength="3">
+        <label for="suPass">Choose a strong password</label>
+        <input id="suPass" type="password" autocomplete="new-password" required minlength="8">
+        <label for="suPass2">Confirm password</label>
+        <input id="suPass2" type="password" autocomplete="new-password" required minlength="8">
+        <p class="muted" style="font-size:12px;margin-top:8px;text-align:left">
+          The password is salted and hashed (SHA-256) before storage — it is never saved or shown in plain text.
+        </p>
+      </div>
+
+      <!-- Normal login -->
+      <div id="loginFields">
+        <label for="loginUser">Username</label>
+        <input id="loginUser" autocomplete="username" required>
+        <label for="loginPass">Password</label>
+        <input id="loginPass" type="password" autocomplete="current-password" required>
+      </div>
+
+      <button class="btn btn-gold btn-block btn-lg" type="submit" id="authBtn" style="margin-top:16px">
+        <i class="fa-solid fa-right-to-bracket"></i> <span id="authBtnText">Sign in</span>
+      </button>
+      <a href="../index.html" class="muted" style="font-size:13px;display:inline-block;margin-top:12px">
+        <i class="fa-solid fa-store"></i> Back to bakery homepage
+      </a>
+    </form>
+  </div>
+
+  <script src="../js/auth.js"></script>
+  <script>Auth.initLogin();</script>
+</body>
+</html>
