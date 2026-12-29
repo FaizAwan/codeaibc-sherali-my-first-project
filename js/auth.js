@@ -1,20 +1,19 @@
 /* ===== Admin authentication =====
    Security model (static site — no server runs in the preview):
-   - There are NO default credentials. On first use, the admin creates their
-     own username + password (one-time setup screen).
+   - There are NO default credentials anywhere in the code. On first use,
+     the admin creates their own username + password (one-time setup screen).
    - The password is never stored or displayed in plain text: it is salted and
      hashed with SHA-256 (Web Crypto). Only the hash + random salt are saved.
-   - Login issues a session token with a 2-hour expiry, kept in sessionStorage
-     (closed when the browser closes).
-   - Every credential change bumps a "version" number; sessions carrying an old
-     version are rejected, so exposing/rotating the password logs out all tabs.
+   - Login issues a session token with a 2-hour expiry, kept in sessionStorage.
+   - Changing the password bumps a "version" number; sessions carrying an old
+     version are rejected, so rotating credentials logs out every session.
    - Auth.require() guards the dashboard and redirects strangers to the login.
    For real server-side auth + multi-user roles, a backend (e.g. Flask +
    PostgreSQL) is required — this browser-side gate is the strongest option
    available for a static deployment. */
 const Auth = (() => {
-  const CREDS_KEY = "sb_admin_creds_v2";   // { user, salt, hash, version }
-  const SESSION_KEY = "sb_admin_session_v2"; // { v, token, exp }
+  const CREDS_KEY = "sb_admin_creds_v2";      // { user, salt, hash, version }
+  const SESSION_KEY = "sb_admin_session_v2";  // { v, token, exp }
   const SESSION_HOURS = 2;
 
   // --- hashing helpers -----------------------------------------------------
@@ -52,13 +51,15 @@ const Auth = (() => {
     return user === c.user && hash === c.hash;
   }
 
-  // Rotating credentials invalidates every existing session
-  async function changePassword(user, newPassword) {
+  // Rotating credentials invalidates every existing session (version bump)
+  async function changePassword(newPassword) {
     const c = getCreds();
+    if (!c) return false;
     const salt = randomSalt();
     const hash = await hashPassword(newPassword, salt);
-    localStorage.setItem(CREDS_KEY, JSON.stringify({ user: user || c.user, salt, hash, version: Date.now() }));
+    localStorage.setItem(CREDS_KEY, JSON.stringify({ user: c.user, salt, hash, version: Date.now() }));
     sessionStorage.removeItem(SESSION_KEY);
+    return true;
   }
 
   // --- sessions ------------------------------------------------------------
@@ -125,6 +126,44 @@ const Auth = (() => {
     });
   }
 
+  // --- change password (used on the dashboard by the logged-in owner) ------
+  // Verifies the current password, then rotates the salted hash. The version
+  // bump invalidates ALL existing sessions everywhere, so a fresh login is
+  // required — exactly what you want after credentials may have been exposed.
+  function openChangePassword() {
+    if (typeof Utils === "undefined") return; // only available on the dashboard
+    Utils.modal("Change admin password", `
+      <p class="muted" style="margin-bottom:12px">
+        Choose a strong, unique password (8+ characters). Changing it signs out
+        every active session, including this one — you will log in again with
+        the new password.
+      </p>
+      <div class="form-grid" id="pwForm">
+        <div class="full"><label for="pwOld">Current password</label>
+          <input id="pwOld" type="password" autocomplete="current-password" required></div>
+        <div class="full"><label for="pwNew">New password</label>
+          <input id="pwNew" type="password" autocomplete="new-password" minlength="8" required></div>
+        <div class="full"><label for="pwNew2">Confirm new password</label>
+          <input id="pwNew2" type="password" autocomplete="new-password" minlength="8" required></div>
+      </div>`,
+      `<button class="btn btn-outline" data-close>Cancel</button>
+       <button class="btn btn-gold" id="pwSave">Update password</button>`);
+    document.getElementById("pwSave").onclick = async () => {
+      const c = getCreds();
+      const oldPw = document.getElementById("pwOld").value;
+      const newPw = document.getElementById("pwNew").value;
+      const newPw2 = document.getElementById("pwNew2").value;
+      const oldHash = await hashPassword(oldPw, c.salt);
+      if (oldHash !== c.hash) return Utils.toast("Current password is wrong", "error");
+      if (newPw.length < 8) return Utils.toast("New password must be at least 8 characters", "error");
+      if (newPw === oldPw) return Utils.toast("New password must be different from the current one", "error");
+      if (newPw !== newPw2) return Utils.toast("New passwords do not match", "error");
+      await changePassword(newPw);
+      Utils.toast("Password updated. All sessions signed out — please log in again.", "success");
+      setTimeout(() => location.replace("login.html"), 900);
+    };
+  }
+
   // Called from admin/dashboard.html — bounces unauthorized visitors
   function require() {
     if (!validSession()) {
@@ -134,7 +173,9 @@ const Auth = (() => {
     }
     const btn = document.getElementById("logoutBtn");
     if (btn) btn.onclick = () => { endSession(); location.replace("login.html"); };
+    const passBtn = document.getElementById("passBtn");
+    if (passBtn) passBtn.onclick = openChangePassword;
   }
 
-  return { initLogin, require, hasCreds, changePassword, validSession };
+  return { initLogin, require, hasCreds, changePassword, validSession, openChangePassword };
 })();
