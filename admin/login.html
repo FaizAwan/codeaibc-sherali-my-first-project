@@ -17,7 +17,7 @@
       <p class="muted" id="authSub">Shaikhs Bakery admin area</p>
       <p id="authErr" class="login-err hidden"></p>
 
-      <!-- First-run only: create the admin account (no default credentials exist) -->
+      <!-- First-run / after-reset only: create the admin account (no default credentials exist) -->
       <div id="setupFields" class="hidden">
         <label for="suUser">Choose admin username</label>
         <input id="suUser" autocomplete="username" required minlength="3">
@@ -41,6 +41,12 @@
       <button class="btn btn-gold btn-block btn-lg" type="submit" id="authBtn" style="margin-top:16px">
         <i class="fa-solid fa-right-to-bracket"></i> <span id="authBtnText">Sign in</span>
       </button>
+
+      <!-- Owner-only escape hatch when the password is forgotten -->
+      <a href="#" id="forgotLink" class="muted" style="font-size:13px;display:inline-block;margin-top:10px">
+        <i class="fa-solid fa-key"></i> Forgot password? Reset admin access
+      </a>
+
       <a href="../index.html" class="muted" style="font-size:13px;display:inline-block;margin-top:12px">
         <i class="fa-solid fa-store"></i> Back to bakery homepage
       </a>

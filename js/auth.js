@@ -8,6 +8,9 @@
    - Changing the password bumps a "version" number; sessions carrying an old
      version are rejected, so rotating credentials logs out every session.
    - Auth.require() guards the dashboard and redirects strangers to the login.
+   - Password reset (owner forgot it): resetOwnerAccess() deletes ONLY the
+     credential + session records. Bakery data (products, sales, customers...)
+     lives under a completely separate storage key and is never touched.
    For real server-side auth + multi-user roles, a backend (e.g. Flask +
    PostgreSQL) is required — this browser-side gate is the strongest option
    available for a static deployment. */
@@ -62,6 +65,17 @@ const Auth = (() => {
     return true;
   }
 
+  // --- owner password reset (forgot password) ------------------------------
+  // Removes ONLY the admin credential record and any active session.
+  // Bakery data (products, prices, images, sales, customers...) is stored
+  // under a different key ("gcbms_v1") and is never touched. After this,
+  // the one-time "Create admin account" screen appears so the owner can
+  // choose a new strong password. All sessions are invalidated.
+  function resetOwnerAccess() {
+    localStorage.removeItem(CREDS_KEY);
+    sessionStorage.removeItem(SESSION_KEY);
+  }
+
   // --- sessions ------------------------------------------------------------
   function session() {
     try { return JSON.parse(sessionStorage.getItem(SESSION_KEY)); } catch (e) { return null; }
@@ -100,10 +114,13 @@ const Auth = (() => {
       ? "First-time setup — choose your admin username and password"
       : "Shaikhs Bakery admin area";
     document.getElementById("authBtnText").textContent = setup ? "Create account" : "Sign in";
+    // The "forgot password" escape hatch only makes sense when an account exists
+    const forgot = document.getElementById("forgotLink");
+    if (forgot) forgot.classList.toggle("hidden", setup);
 
     document.getElementById("authForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (setup) {
+      if (!hasCreds()) {
         const u = document.getElementById("suUser").value.trim();
         const p = document.getElementById("suPass").value;
         const p2 = document.getElementById("suPass2").value;
@@ -124,6 +141,24 @@ const Auth = (() => {
         }
       }
     });
+
+    // Owner password reset: two explicit confirmations, then the credential
+    // record is deleted (bakery data is NOT touched) and setup reappears.
+    if (forgot) {
+      forgot.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (!confirm(
+          "Reset admin access?\n\n" +
+          "This deletes ONLY the saved admin username/password record so you can " +
+          "choose a new one. All admin sessions are signed out.\n\n" +
+          "Your bakery data (products, prices, images, sales, customers) is NOT deleted."
+        )) return;
+        if (!confirm("Are you sure? This cannot be undone, and anyone with access to this browser could also do this.")) return;
+        resetOwnerAccess();
+        // Re-run the login page logic: it now shows the setup screen
+        location.reload();
+      });
+    }
   }
 
   // --- change password (used on the dashboard by the logged-in owner) ------
@@ -177,5 +212,5 @@ const Auth = (() => {
     if (passBtn) passBtn.onclick = openChangePassword;
   }
 
-  return { initLogin, require, hasCreds, changePassword, validSession, openChangePassword };
+  return { initLogin, require, hasCreds, changePassword, validSession, openChangePassword, resetOwnerAccess };
 })();
